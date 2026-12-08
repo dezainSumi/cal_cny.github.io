@@ -305,7 +305,7 @@
     padding:28px 22px 22px;
     box-shadow:0 24px 70px rgba(0,0,0,.4);
     animation:ccPopIn .28s cubic-bezier(.34,1.56,.64,1);
-    -webkit-overflow-scrolling:touch; 
+    -webkit-overflow-scrolling:touch;
   }
   @keyframes ccFadeIn{from{opacity:0}to{opacity:1}}
   @keyframes ccPopIn{
@@ -715,11 +715,11 @@
       </div>
     </div>
 
-        <!-- Resultados mejorados -->
+       <!-- Resultados mejorados -->
     <div class="wc-results">
       <div class="wc-res-main">
         <span class="label">CBM Total (m³)</span>
-        <span class="val" id="wc-res-cbm">0.0000</span>
+        <span class="val" id="wc-res-cbm">0.0000 CBM</span>
       </div>
       <div class="wc-res-row">
         <div class="wc-res-sub">
@@ -905,7 +905,7 @@
   });
 
   /* ==========================================================
-     4. CONVERSOR DE DIVISAS (ACTUALIZACIÓN CADA 2 HORAS)
+     4. CONVERSOR DE DIVISAS
      ========================================================== */
   const CURRENCIES = {
     USD:'Dólar estadounidense', EUR:'Euro', VES:'Bolívar venezolano',
@@ -915,7 +915,7 @@
     DOP:'Peso dominicano', GTQ:'Quetzal guatemalteco', CRC:'Colón costarricense',
     HNL:'Lempira hondureño', NIO:'Córdoba nicaragüense', PAB:'Balboa panameño',
     GBP:'Libra esterlina', CAD:'Dólar canadiense', AUD:'Dólar australiano',
-    CHF:'Franco suizo', JPY:'Yen japonés', CNY:'Yuan/Renminbi (RMB)',
+    CHF:'Franco suizo', JPY:'Yen japonés', CNY:'Yuan chino / Renminbi',
     INR:'Rupia india', TRY:'Lira turca', RUB:'Rublo ruso',
     ZAR:'Rand sudafricano', SEK:'Corona sueca', NOK:'Corona noruega',
     DKK:'Corona danesa', PLN:'Zloty polaco', CZK:'Corona checa',
@@ -935,6 +935,7 @@
   const updatedEl= document.getElementById('updated');
 
   let rates = null;
+  let lastFetchTime = 0; // Guarda el momento de la última actualización exitosa
 
   function digitsFor(n){
     const a = Math.abs(n);
@@ -990,11 +991,12 @@
     const info = getRoundedRate(rates[to] / rates[from]);
     const value = amount * info.value;
 
-    // Reemplazar visualmente CNY por CNY/RMB en los resultados
+    // Lógica visual: El resultado principal solo dice "RMB", pero la tasa dice "CNY/RMB"
+    const resultCurrency = (to === 'CNY') ? 'RMB' : to;
     const fromDisplay = (from === 'CNY') ? 'CNY/RMB' : from;
     const toDisplay = (to === 'CNY') ? 'CNY/RMB' : to;
 
-    resultEl.textContent = fmt(value) + ' ' + toDisplay;
+    resultEl.textContent = fmt(value) + ' ' + resultCurrency; 
     rateEl.textContent   = '1 ' + fromDisplay + ' = ' + info.display + ' ' + toDisplay;
     syncQuickButtons();
   }
@@ -1034,17 +1036,15 @@
       .then(function(data){
         if (data.result !== 'success' || !data.rates) throw new Error('API');
         rates = data.rates;
+        lastFetchTime = Date.now(); // Registrar el éxito de la actualización
         
-        // En la primera carga definimos los valores por defecto
         if (isFirstLoad) {
           fillSelect(fromEl, 'CNY');
           fillSelect(toEl, 'USD');
         }
         
-        // Actualizar la interfaz (funciona tanto en carga inicial como en actualización silenciosa)
         update();
         
-        // Actualizar el texto del pie de página con la fecha y hora exacta
         const d = new Date((data.time_last_update_unix || Date.now()/1000) * 1000);
         updatedEl.textContent = 'actualizado ' +
           d.toLocaleDateString('es', { day:'numeric', month:'short' }) + ' ' +
@@ -1060,13 +1060,23 @@
       });
   }
 
-  // 1. Carga inicial
+  // 1. Carga inicial al abrir
   cargarTasas(true);
 
-  // 2. Configurar la actualización automática cada 2 horas (2 * 60 * 60 * 1000 milisegundos)
+  // 2. Actualización automática cada 2 horas (por si la dejan abierta mucho tiempo)
   setInterval(function() {
-    cargarTasas(false); // false significa que no reinicie los selectores del usuario
-  }, 7200000);
+    cargarTasas(false); 
+  }, 7200000); // 2 horas
+
+  // 3. OPTIMIZACIÓN: Actualizar si el usuario vuelve a la pestaña (útil en móviles)
+  document.addEventListener("visibilitychange", function() {
+    if (document.visibilityState === "visible") {
+      // Si han pasado más de 30 minutos (1800000 ms) desde la última descarga, actualizamos
+      if (Date.now() - lastFetchTime > 1800000) {
+        cargarTasas(false);
+      }
+    }
+  });
 
 
   /* ==========================================================
@@ -1103,8 +1113,10 @@
     const totalVolKg = unitVolKg * qty;
 
     resTotal.textContent = totalPhysicalKg.toLocaleString('es', { maximumFractionDigits: 3 }) + ' kg';
-resCbm.textContent   = totalCbm.toLocaleString('es', { maximumFractionDigits: 4 }) + ' CBM'; // <-- Se añade el sufijo CBM
-resVol.textContent   = totalVolKg.toLocaleString('es', { maximumFractionDigits: 3 }) + ' kg';
+    // Añadido el sufijo CBM al resultado
+    resCbm.textContent   = totalCbm.toLocaleString('es', { maximumFractionDigits: 4 }) + ' CBM';
+    resVol.textContent   = totalVolKg.toLocaleString('es', { maximumFractionDigits: 3 }) + ' kg';
+  }
 
   [wcQty, wcWeight, wcUnit, wcAlto, wcAncho, wcLargo].forEach(function(el){
     el.addEventListener('input', calcWeight);
