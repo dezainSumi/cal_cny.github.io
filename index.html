@@ -1103,9 +1103,8 @@
     const totalVolKg = unitVolKg * qty;
 
     resTotal.textContent = totalPhysicalKg.toLocaleString('es', { maximumFractionDigits: 3 }) + ' kg';
-    resCbm.textContent   = totalCbm.toLocaleString('es', { maximumFractionDigits: 4 });
-    resVol.textContent   = totalVolKg.toLocaleString('es', { maximumFractionDigits: 3 }) + ' kg';
-  }
+resCbm.textContent   = totalCbm.toLocaleString('es', { maximumFractionDigits: 4 }) + ' CBM'; // <-- Se añade el sufijo CBM
+resVol.textContent   = totalVolKg.toLocaleString('es', { maximumFractionDigits: 3 }) + ' kg';
 
   [wcQty, wcWeight, wcUnit, wcAlto, wcAncho, wcLargo].forEach(function(el){
     el.addEventListener('input', calcWeight);
