@@ -1020,20 +1020,45 @@
     });
   });
 
+  function cargarTasas(isFirstLoad) {
   fetch('https://open.er-api.com/v6/latest/USD')
     .then(function(r){ return r.json(); })
     .then(function(data){
       if (data.result !== 'success' || !data.rates) throw new Error('API');
       rates = data.rates;
       
-      // Iniciar en CNY a USD
-      fillSelect(fromEl, 'CNY');
-      fillSelect(toEl, 'USD');
+      // Si es la primera carga, llenamos los selectores. Si es actualización, solo recalculamos.
+      if (isFirstLoad) {
+        fillSelect(fromEl, 'CNY');
+        fillSelect(toEl, 'USD');
+      }
       
       update();
       const d = new Date((data.time_last_update_unix || Date.now()/1000) * 1000);
       updatedEl.textContent = 'actualizado ' +
         d.toLocaleDateString('es', { day:'numeric', month:'short' });
+        
+      // Si no es la primera carga, avisamos sutilmente que se actualizó en segundo plano
+      if (!isFirstLoad) {
+         console.log("Tasa actualizada automáticamente");
+      }
+    })
+    .catch(function(){
+      if (isFirstLoad) {
+        resultEl.textContent = '—';
+        rateEl.textContent = 'No se pudo cargar la tasa. Revisa tu conexión e intenta de nuevo.';
+        updatedEl.textContent = 'sin conexión';
+      }
+    });
+}
+
+// Carga inicial
+cargarTasas(true);
+
+// Actualizar automáticamente cada 30 minutos (30 * 60 * 1000 milisegundos)
+setInterval(function() {
+  cargarTasas(false);
+}, 1800000);
     })
     .catch(function(){
       resultEl.textContent = '—';
