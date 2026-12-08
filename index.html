@@ -2,753 +2,1173 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#6366f1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<meta name="theme-color" content="#1d4ed8">
 <title>Herramientas para Proveedores Chinos</title>
 <style>
-  :root{
-    --indigo:#4f46e5;
-    --violet:#a855f7; 
-    --ink:#1e293b;
-    --muted:#64748b;
-    --line:#e2e8f0;
-    --soft:#f8fafc;
-  }
-  *{box-sizing:border-box;}
-  html,body{min-height:100%;}
-  body{
-    margin:0;
-    min-height:100vh;
-    min-height:100dvh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:18px;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    background:linear-gradient(160deg,#6366f1 0%,#8b5cf6 45%,#ec4899 100%);
-    background-attachment:fixed;
-    -webkit-font-smoothing:antialiased;
-  }
-  .cc-card{
-    width:100%;
-    max-width:430px;
-    background:#fff;
-    border-radius:28px;
-    padding:26px 22px 24px;
-    box-shadow:0 24px 70px rgba(30,27,75,.35), 0 2px 8px rgba(30,27,75,.08);
-    margin-bottom: 20px;
-  }
-  .cc-head{display:flex;align-items:center;gap:10px;margin-bottom:22px;}
-  .cc-emoji{font-size:1.9rem;line-height:1;}
-  h1{font-size:1.45rem;margin:0;color:var(--ink);letter-spacing:-.02em;}
+  /* =========================================================
+     PALETA 60-30-10 · ALTO CONTRASTE · ACCESIBLE PARA MAYORES
+     60% Fondo neutro suave (#f1f5f9)
+     30% Superficies blancas limpias (#ffffff)
+     10% Acento azul marino/rey (#1d4ed8) + semánticos claros
+     ========================================================= */
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+    --surface-tint: #eff6ff;
 
-  /* ===== SEMÁFORO ===== */
-  .cc-traffic{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    padding:12px 14px;
-    border-radius:18px;
-    background:#f8fafc;
-    border:1.5px solid var(--line);
-    margin-bottom:20px;
-  }
-  .cc-traffic-info{display:flex;flex-direction:column;gap:2px;line-height:1.25;}
-  .cc-traffic-label{
-    font-size:.72rem;
-    font-weight:700;
-    letter-spacing:.05em;
-    text-transform:uppercase;
-    color:#94a3b8;
-  }
-  .cc-traffic-status{
-    display:flex;
-    align-items:center;
-    gap:6px;
-    font-size:.95rem;
-    font-weight:700;
-    color:var(--ink);
-  }
-  .cc-traffic-light{
-    width:14px;height:14px;
-    border-radius:50%;
-    flex-shrink:0;
-    box-shadow:inset 0 0 2px rgba(0,0,0,.2);
-  }
-  .cc-traffic-light.red{background:#ef4444; box-shadow:0 0 8px rgba(239,68,68,.6);}
-  .cc-traffic-light.yellow{background:#f59e0b; box-shadow:0 0 8px rgba(245,158,11,.6);}
-  .cc-traffic-light.green{background:#10b981; box-shadow:0 0 8px rgba(16,185,129,.6);}
-  .cc-traffic-clock{
-    text-align:right;
-    font-size:.8rem;
-    color:var(--muted);
-    font-weight:600;
-    line-height:1.25;
-    white-space:nowrap;
-  }
-  .cc-traffic-clock strong{color:var(--ink);font-weight:800;}
+    --ink: #0f172a;
+    --ink-secondary: #334155;
+    --muted: #475569;
 
-  /* ===== TABS (SWITCH) ===== */
-  .cc-tabs {
+    --accent: #1d4ed8;
+    --accent-dark: #1e40af;
+    --accent-soft: #dbeafe;
+    --accent-border: #93c5fd;
+
+    --border: #cbd5e1;
+    --border-strong: #94a3b8;
+
+    /* Semánticos de alto contraste */
+    --green-bg: #ecfdf5;
+    --green-border: #6ee7b7;
+    --green-ink: #065f46;
+    --green-dot: #10b981;
+
+    --yellow-bg: #fffbeb;
+    --yellow-border: #fcd34d;
+    --yellow-ink: #92400e;
+    --yellow-dot: #f59e0b;
+
+    --red-bg: #fef2f2;
+    --red-border: #fca5a5;
+    --red-ink: #991b1b;
+    --red-dot: #ef4444;
+
+    --radius-card: 22px;
+    --radius-ctrl: 14px;
+    --shadow-card: 0 8px 28px rgba(15, 23, 42, 0.08), 0 1px 4px rgba(15, 23, 42, 0.05);
+
+    /* Escala tipográfica base (amplia y legible) */
+    --fs-base: 17px;
+    --fs-sm: 15px;
+    --fs-xs: 14px;
+    --fs-lg: 20px;
+    --fs-xl: 24px;
+    --fs-input: 26px;
+    --fs-result: 38px;
+  }
+
+  /* Modo Texto Extra Grande para adultos mayores */
+  html.large-text {
+    --fs-base: 20px;
+    --fs-sm: 17px;
+    --fs-xs: 16px;
+    --fs-lg: 23px;
+    --fs-xl: 27px;
+    --fs-input: 30px;
+    --fs-result: 42px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: var(--fs-base);
+    line-height: 1.45;
+    color: var(--ink);
+    background-color: var(--bg);
+    -webkit-font-smoothing: antialiased;
     display: flex;
-    background: #e2e8f0;
-    padding: 5px;
-    border-radius: 16px;
-    margin-bottom: 24px;
+    justify-content: center;
+    padding: 14px 12px 28px;
   }
-  .cc-tab {
-    flex: 1;
-    text-align: center;
-    padding: 12px 8px;
-    font-size: 0.95rem;
+
+  .app-shell {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* ===== BARRA SUPERIOR (TÍTULO + TAMAÑO DE LETRA) ===== */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 2px;
+  }
+
+  .app-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: var(--fs-lg);
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .text-size-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 46px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 2px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: var(--fs-sm);
     font-weight: 700;
-    color: var(--muted);
-    border-radius: 12px;
     cursor: pointer;
-    transition: all 0.2s ease;
-    border: none;
-    background: transparent;
-    outline: none;
+    flex-shrink: 0;
     -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
   }
-  .cc-tab.active {
-    background: #fff;
-    color: var(--indigo);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+
+  .text-size-btn:active {
+    transform: scale(0.97);
   }
-  .cc-tab-content {
-    display: none;
-    animation: ccFadeInTab 0.3s ease forwards;
+
+  .text-size-btn.is-large {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
   }
-  .cc-tab-content.active {
+
+  /* ===== TARJETA PRINCIPAL ===== */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius-card);
+    padding: 20px 18px;
+    box-shadow: var(--shadow-card);
+    border: 1.5px solid #e2e8f0;
+  }
+
+  /* ===== SEMÁFORO DE MERCADO CHINO ===== */
+  .traffic-card {
+    border-radius: 18px;
+    padding: 16px;
+    border: 2px solid var(--border);
+    background: var(--surface-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .traffic-card.status-green {
+    background: var(--green-bg);
+    border-color: var(--green-border);
+  }
+  .traffic-card.status-yellow {
+    background: var(--yellow-bg);
+    border-color: var(--yellow-border);
+  }
+  .traffic-card.status-red {
+    background: var(--red-bg);
+    border-color: var(--red-border);
+  }
+
+  .traffic-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .traffic-status-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .traffic-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.12);
+  }
+  .traffic-dot.green { background: var(--green-dot); }
+  .traffic-dot.yellow { background: var(--yellow-dot); }
+  .traffic-dot.red { background: var(--red-dot); }
+
+  .traffic-eyebrow {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-secondary);
     display: block;
   }
-  @keyframes ccFadeInTab {
-    from { opacity: 0; transform: translateY(5px); }
+
+  .traffic-title {
+    font-size: var(--fs-base);
+    font-weight: 800;
+    color: var(--ink);
+    display: block;
+    line-height: 1.25;
+  }
+
+  .traffic-card.status-green .traffic-title { color: var(--green-ink); }
+  .traffic-card.status-yellow .traffic-title { color: var(--yellow-ink); }
+  .traffic-card.status-red .traffic-title { color: var(--red-ink); }
+
+  .traffic-clock {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1.5px solid rgba(15, 23, 42, 0.12);
+    border-radius: 12px;
+    padding: 8px 12px;
+    text-align: center;
+    min-width: 108px;
+  }
+
+  .traffic-clock-time {
+    font-size: var(--fs-lg);
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.1;
+    display: block;
+  }
+
+  .traffic-clock-sub {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-secondary);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .traffic-help-btn {
+    width: 100%;
+    min-height: 46px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(15, 23, 42, 0.18);
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 12px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .traffic-help-btn:active {
+    background: #ffffff;
+    transform: scale(0.99);
+  }
+
+  /* ===== PESTAÑAS GRANDES Y CLARAS ===== */
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: var(--bg);
+    padding: 6px;
+    border-radius: 16px;
+    border: 1.5px solid var(--border);
+    margin-bottom: 22px;
+  }
+
+  .tab-btn {
+    min-height: 52px;
+    padding: 10px 8px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--ink-secondary);
+    font-family: inherit;
+    font-size: var(--fs-base);
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+
+  .tab-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+  }
+
+  .tab-panel {
+    display: none;
+  }
+  .tab-panel.active {
+    display: block;
+    animation: fadeIn 0.2s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* ===== RESTO (formulario) ===== */
-  .cc-label{
-    display:block;
-    font-size:.82rem;
-    font-weight:700;
-    letter-spacing:.06em;
-    text-transform:uppercase;
-    color:var(--muted);
-    margin:0;
+  /* ===== ENCABEZADOS DE SECCIÓN ===== */
+  .section-head {
+    margin: 0 0 18px;
   }
-  .cc-label-row{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:8px;
-    margin:0 0 8px;
+  .section-head h1 {
+    margin: 0 0 4px;
+    font-size: var(--fs-xl);
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
   }
-  .cc-quick-group{display:inline-flex;gap:6px;}
-  .cc-quick{
-    display:inline-flex;
-    align-items:center;
-    gap:4px;
-    font-size:.78rem;
-    font-weight:800;
-    padding:6px 10px;
-    border-radius:999px;
-    border:1.5px solid #e2e8f0;
-    background:#f1f5f9;
-    color:#94a3b8;
-    cursor:pointer;
-    letter-spacing:.02em;
-    transition:background .18s, color .18s, border-color .18s, transform .1s, box-shadow .18s;
-    -webkit-tap-highlight-color:transparent;
-    line-height:1;
-  }
-  .cc-quick:active{transform:scale(.95);}
-  .cc-quick.is-active{
-    background:linear-gradient(135deg,#6366f1,#a855f7);
-    border-color:transparent;
-    color:#fff;
-    box-shadow:0 4px 10px rgba(139,92,246,.4);
-  }
-  .cc-amount{
-    width:100%;
-    font-size:1.9rem;
-    font-weight:700;
-    color:var(--ink);
-    padding:14px 16px;
-    border:2px solid var(--line);
-    border-radius:18px;
-    background:var(--soft);
-    outline:none;
-    transition:border-color .15s, background .15s;
-    -moz-appearance:textfield;
-  }
-  .cc-amount::-webkit-outer-spin-button,
-  .cc-amount::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
-  .cc-amount:focus{border-color:var(--indigo);background:#fff;}
-  .cc-fields{display:flex;flex-direction:column;margin-top:18px;}
-  .cc-select{
-    width:100%;
-    font-size:1.12rem;
-    font-weight:600;
-    color:var(--ink);
-    padding:15px 44px 15px 15px;
-    border:2px solid var(--line);
-    border-radius:18px;
-    background-color:var(--soft);
-    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;
-    background-position:right 15px center;
-    background-size:14px 9px;
-    appearance:none;
-    -webkit-appearance:none;
-    outline:none;
-    transition:border-color .15s, background-color .15s;
-  }
-  .cc-select:focus{border-color:var(--indigo);background-color:#fff;}
-  .cc-swap{
-    width:52px;height:52px;
-    align-self:center;
-    margin:14px 0;
-    border:none;
-    border-radius:50%;
-    background:linear-gradient(135deg,#6366f1,#a855f7);
-    color:#fff;
-    cursor:pointer;
-    display:grid;place-items:center;
-    box-shadow:0 8px 18px rgba(139,92,246,.45);
-    transition:transform .38s ease, box-shadow .2s;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .cc-swap:active{box-shadow:0 4px 10px rgba(139,92,246,.4);}
-  .cc-swap.spin{transform:rotate(180deg);}
-  .cc-result{
-    margin-top:20px;
-    padding:20px 18px;
-    border-radius:22px;
-    background:linear-gradient(140deg,#eef2ff 0%,#faf5ff 60%,#fdf2f8 100%);
-    border:1px solid #e9e5ff;
-    text-align:center;
-  }
-  .cc-result-label{
-    font-size:.78rem;
-    font-weight:700;
-    letter-spacing:.08em;
-    text-transform:uppercase;
-    color:#8b8bd6;
-    margin-bottom:6px;
-  }
-  .cc-result-value{
-    font-size:clamp(2rem,9vw,2.7rem);
-    font-weight:800;
-    line-height:1.15;
-    letter-spacing:-.02em;
-    background:linear-gradient(135deg,#4f46e5,#a855f7);
-    -webkit-background-clip:text;
-    background-clip:text;
-    -webkit-text-fill-color:transparent;
-    color:transparent;
-    overflow-wrap:anywhere;
-  }
-  .cc-rate{font-size:1rem;color:var(--muted);margin-top:8px;font-weight:500;}
-  .cc-foot{margin-top:14px;text-align:center;font-size:.8rem;color:#94a3b8;}
-
-  /* ===== BOTÓN INFO ===== */
-  .cc-info-btn{
-    display:grid;
-    place-items:center;
-    width:46px;height:46px;
-    margin:18px auto 0;
-    border-radius:50%;
-    border:none;
-    background:linear-gradient(135deg,#6366f1,#a855f7);
-    color:#fff;
-    font-size:1.5rem;
-    font-weight:900;
-    cursor:pointer;
-    box-shadow:0 6px 16px rgba(139,92,246,.4);
-    transition:transform .15s, box-shadow .15s;
-    -webkit-tap-highlight-color:transparent;
-    line-height:1;
-    padding-bottom:2px;
-    font-family:inherit;
-  }
-  .cc-info-btn:active{transform:scale(.93); box-shadow:0 3px 8px rgba(139,92,246,.35);}
-
-  /* ===== MODAL ===== */
-  .cc-modal{
-    position:fixed;
-    inset:0;
-    z-index:9999;
-    display:none;
-    align-items:center;
-    justify-content:center;
-    padding:18px;
-  }
-  .cc-modal.is-open{display:flex; animation:ccFadeIn .2s ease;}
-  .cc-modal-backdrop{
-    position:absolute;
-    inset:0;
-    background:rgba(15,23,42,.55);
-    backdrop-filter:blur(4px);
-    -webkit-backdrop-filter:blur(4px);
-  }
-  .cc-modal-content{
-    position:relative;
-    width:100%;
-    max-width:420px;
-    max-height:88vh;
-    overflow-y:auto;
-    background:#fff;
-    border-radius:24px;
-    padding:28px 22px 22px;
-    box-shadow:0 24px 70px rgba(0,0,0,.4);
-    animation:ccPopIn .28s cubic-bezier(.34,1.56,.64,1);
-    -webkit-overflow-scrolling:touch;
-  }
-  @keyframes ccFadeIn{from{opacity:0}to{opacity:1}}
-  @keyframes ccPopIn{
-    from{opacity:0;transform:scale(.9) translateY(10px)}
-    to{opacity:1;transform:scale(1) translateY(0)}
-  }
-  .cc-modal-close{
-    position:absolute;
-    top:14px;right:14px;
-    width:36px;height:36px;
-    border-radius:50%;
-    border:none;
-    background:#f1f5f9;
-    color:#64748b;
-    font-size:1.5rem;
-    line-height:1;
-    cursor:pointer;
-    display:grid;
-    place-items:center;
-    transition:background .15s;
-    -webkit-tap-highlight-color:transparent;
-    font-family:Arial,sans-serif;
-    padding:0 0 2px;
-  }
-  .cc-modal-close:active{background:#e2e8f0;}
-  .cc-modal-title{
-    margin:0 0 6px;
-    font-size:1.2rem;
-    color:var(--ink);
-    letter-spacing:-.02em;
-    padding-right:40px;
-  }
-  .cc-modal-subtitle{
-    margin:0 0 20px;
-    font-size:.88rem;
-    color:var(--muted);
-  }
-  .cc-modal-subtitle strong{color:var(--indigo);font-weight:800;}
-
-  .cc-timeline{margin:0 0 8px;}
-  .cc-timeline-bar{
-    position:relative;
-    display:flex;
-    height:26px;
-    border-radius:13px;
-    overflow:hidden;
-    box-shadow:inset 0 1px 3px rgba(0,0,0,.12);
-  }
-  .cc-timeline-bar .seg{height:100%;}
-  .cc-timeline-bar .seg.red{background:#ef4444;}
-  .cc-timeline-bar .seg.yellow{background:#f59e0b;}
-  .cc-timeline-bar .seg.green{background:#10b981;}
-  .cc-timeline-marker{
-    position:absolute;
-    top:-3px;bottom:-3px;
-    width:3px;
-    background:#1e293b;
-    border-radius:2px;
-    box-shadow:0 0 0 2px #fff;
-    transform:translateX(-50%);
-    display:none;
-    z-index:2;
-  }
-  .cc-timeline-marker.is-visible{display:block;}
-  .cc-timeline-labels{
-    position:relative;
-    height:16px;
-    margin-top:5px;
-    font-size:.68rem;
-    color:var(--muted);
-    font-weight:600;
-  }
-  .cc-timeline-labels span{
-    position:absolute;
-    transform:translateX(-50%);
-    white-space:nowrap;
-  }
-  .cc-timeline-labels span.first{transform:none;}
-  .cc-timeline-note{
-    margin:0 0 18px;
-    text-align:center;
-    font-size:.75rem;
-    color:#94a3b8;
-    font-weight:500;
-  }
-
-  .cc-legend{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
-  .cc-legend-item{
-    display:flex;
-    gap:12px;
-    padding:13px 14px;
-    border-radius:14px;
-    background:#f8fafc;
-    border:1.5px solid #e2e8f0;
-    align-items:flex-start;
-  }
-  .cc-legend-item .cc-traffic-light{
-    width:16px;height:16px;
-    margin-top:3px;
-    flex-shrink:0;
-    border-radius:50%;
-  }
-  .cc-legend-item.green-item{background:#f0fdf4;border-color:#bbf7d0;}
-  .cc-legend-item.yellow-item{background:#fffbeb;border-color:#fde68a;}
-  .cc-legend-item.red-item{background:#fef2f2;border-color:#fecaca;}
-  .cc-legend-item strong{
-    display:block;
-    font-size:.92rem;
-    margin-bottom:3px;
-    color:var(--ink);
-    line-height:1.3;
-  }
-  .cc-legend-item p{
-    margin:0;
-    font-size:.82rem;
-    color:#475569;
-    line-height:1.42;
-  }
-  .cc-modal-note{
-    margin:0;
-    font-size:.8rem;
-    color:var(--muted);
-    background:#f8fafc;
-    border-left:3px solid var(--indigo);
-    padding:10px 12px;
-    border-radius:8px;
-    line-height:1.45;
-  }
-
-  /* ===== CALCULADORA DE PESO (AUTO-FIT) ===== */
-  .wc-row {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 12px;
-    margin-top: 16px;
-    width: 100%;
-  }
-  .wc-input-group {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-  .wc-input-group label {
-    font-size: 0.75rem;
-    font-weight: 700;
+  .section-head p {
+    margin: 0;
+    font-size: var(--fs-sm);
     color: var(--muted);
-    margin-bottom: 4px;
-    text-transform: uppercase;
   }
-  .wc-input-wrap {
+
+  /* ===== BLOQUES DE FORMULARIO ===== */
+  .field-block {
+    margin-bottom: 18px;
+  }
+
+  .field-label {
+    display: block;
+    font-size: var(--fs-sm);
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .field-sub {
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* Entrada de monto con indicador claro de moneda */
+  .amount-box {
     display: flex;
-    border: 2px solid var(--line);
-    border-radius: 12px;
+    align-items: center;
+    background: var(--surface);
+    border: 2.5px solid var(--border-strong);
+    border-radius: var(--radius-ctrl);
     overflow: hidden;
-    background: var(--soft);
-    transition: border-color 0.15s;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .amount-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.16);
+  }
+
+  .amount-prefix {
+    background: var(--surface-soft);
+    border-right: 2px solid var(--border);
+    padding: 0 14px;
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: var(--fs-lg);
+    font-weight: 800;
+    color: var(--ink);
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .amount-input {
     width: 100%;
+    min-width: 0;
+    min-height: 62px;
+    border: none;
+    background: transparent;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: var(--fs-input);
+    font-weight: 800;
+    color: var(--ink);
+    outline: none;
+    -moz-appearance: textfield;
   }
-  .wc-input-wrap:focus-within {
-    border-color: var(--indigo);
-    background: #fff;
+
+  .amount-input::-webkit-outer-spin-button,
+  .amount-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
   }
-  .wc-input-wrap input {
-    flex: 1;
+
+  /* Botones rápidos de moneda */
+  .quick-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .quick-btn {
+    min-height: 48px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    -webkit-tap-highlight-color: transparent;
+    transition: all 0.15s ease;
+  }
+
+  .quick-btn:active {
+    transform: scale(0.98);
+  }
+
+  .quick-btn.is-active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-dark);
+    font-weight: 800;
+  }
+
+  /* Selectores de moneda amplios */
+  .currency-select {
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 44px 12px 14px;
+    font-family: inherit;
+    font-size: var(--fs-base);
+    font-weight: 700;
+    color: var(--ink);
+    border: 2px solid var(--border-strong);
+    border-radius: var(--radius-ctrl);
+    background-color: var(--surface);
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%230f172a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px 10px;
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .currency-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.16);
+  }
+
+  /* Botón intercambiar grande y explícito */
+  .swap-wrap {
+    margin: 14px 0 18px;
+  }
+
+  .swap-btn {
+    width: 100%;
+    min-height: 52px;
+    border-radius: 14px;
+    border: 2px solid var(--accent-border);
+    background: var(--surface-tint);
+    color: var(--accent-dark);
+    font-family: inherit;
+    font-size: var(--fs-base);
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s, transform 0.15s;
+  }
+
+  .swap-btn:active {
+    background: var(--accent-soft);
+    transform: scale(0.98);
+  }
+
+  .swap-icon {
+    display: inline-flex;
+    transition: transform 0.35s ease;
+  }
+  .swap-btn.spin .swap-icon {
+    transform: rotate(180deg);
+  }
+
+  /* ===== CAJA DE RESULTADO DE DIVISAS (ULTRA CLARA) ===== */
+  .result-box {
+    margin-top: 20px;
+    padding: 20px 16px;
+    border-radius: 18px;
+    background: var(--surface-tint);
+    border: 2.5px solid var(--accent-border);
+    text-align: center;
+  }
+
+  .result-from-summary {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--ink-secondary);
+    margin-bottom: 8px;
+    line-height: 1.35;
+  }
+
+  .result-value {
+    font-size: var(--fs-result);
+    font-weight: 900;
+    color: var(--accent-dark);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+    margin: 4px 0 10px;
+  }
+
+  .result-currency-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1.5px solid var(--accent-border);
+    font-size: var(--fs-base);
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 14px;
+    max-width: 100%;
+  }
+
+  .result-rate {
+    padding-top: 12px;
+    border-top: 1.5px dashed var(--accent-border);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--ink-secondary);
+    line-height: 1.4;
+  }
+
+  .rate-footer {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .refresh-btn {
+    min-height: 44px;
+    padding: 6px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .refresh-btn:active {
+    background: var(--bg);
+  }
+
+  /* ===== CALCULADORA DE PESO Y CBM ===== */
+  .calc-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .calc-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .input-wrap {
+    display: flex;
+    align-items: stretch;
+    border: 2px solid var(--border-strong);
+    border-radius: var(--radius-ctrl);
+    background: var(--surface);
+    overflow: hidden;
+    min-height: 54px;
+  }
+
+  .input-wrap:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.16);
+  }
+
+  .input-wrap input {
     width: 100%;
     min-width: 0;
     border: none;
     background: transparent;
-    padding: 10px 8px;
-    font-size: 1.1rem;
-    font-weight: 600;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: var(--fs-lg);
+    font-weight: 800;
     color: var(--ink);
     outline: none;
+    -moz-appearance: textfield;
   }
-  .wc-input-wrap input::-webkit-outer-spin-button,
-  .wc-input-wrap input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-  .wc-input-wrap select {
+
+  .input-wrap input::-webkit-outer-spin-button,
+  .input-wrap input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .calc-grid-3 .input-wrap input {
+    text-align: center;
+    padding: 10px 6px;
+  }
+
+  .unit-select {
     border: none;
-    background: #e2e8f0;
-    padding: 0 6px;
-    font-size: 0.85rem;
-    font-weight: 700;
+    border-left: 2px solid var(--border);
+    background: var(--bg);
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: var(--fs-base);
+    font-weight: 800;
     color: var(--ink);
     outline: none;
     cursor: pointer;
-    -webkit-appearance: none;
-    appearance: none;
     flex-shrink: 0;
   }
-  .wc-dims {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 20px;
-    width: 100%;
-  }
-  .wc-dims .wc-input-group {
-    flex: 1;
-    min-width: 0;
-  }
-  .wc-dims .wc-input-wrap { 
-    border-radius: 10px; 
-  }
-  .wc-dims .wc-input-wrap input { 
-    padding: 10px 4px; 
-    font-size: 1rem; 
-    text-align: center; 
+
+  .dim-label {
+    display: block;
+    font-size: var(--fs-xs);
+    font-weight: 800;
+    color: var(--ink-secondary);
+    margin-bottom: 6px;
+    text-align: center;
   }
 
-  /* DISEÑO DE RESULTADOS */
   .wc-results {
-    background: #f8fafc;
-    border: 1.5px solid var(--line);
-    border-radius: 20px;
-    padding: 18px;
+    background: var(--surface-tint);
+    border: 2.5px solid var(--accent-border);
+    border-radius: 18px;
+    padding: 18px 16px;
   }
+
   .wc-res-main {
     text-align: center;
-    padding-bottom: 14px;
-    border-bottom: 1px dashed var(--line);
-    margin-bottom: 14px;
+    padding-bottom: 16px;
+    border-bottom: 1.5px dashed var(--accent-border);
+    margin-bottom: 16px;
   }
-  .wc-res-main .label {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+
+  .wc-res-label {
     display: block;
+    font-size: var(--fs-sm);
+    font-weight: 800;
+    color: var(--ink-secondary);
     margin-bottom: 4px;
   }
-  .wc-res-main .val {
-    font-size: 2.4rem;
-    font-weight: 800;
-    color: var(--indigo);
-    line-height: 1;
-    letter-spacing: -0.02em;
-    background: linear-gradient(135deg, #4f46e5, #a855f7);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+
+  .wc-res-big {
+    display: block;
+    font-size: var(--fs-result);
+    font-weight: 900;
+    color: var(--accent-dark);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
   }
-  .wc-res-row {
+
+  .wc-res-subgrid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
   }
-  .wc-res-sub {
+
+  .wc-res-card {
+    background: var(--surface);
+    border: 1.5px solid var(--accent-border);
+    border-radius: 14px;
+    padding: 12px 10px;
     text-align: center;
   }
-  .wc-res-sub .label {
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: var(--muted);
-    text-transform: uppercase;
-    margin-bottom: 2px;
-    display: block;
-    letter-spacing: 0.03em;
-  }
-  .wc-res-sub .val {
-    font-size: 1.2rem;
-    font-weight: 800;
-    color: var(--ink);
+
+  .wc-res-card .wc-res-label {
+    font-size: var(--fs-xs);
+    margin-bottom: 4px;
   }
 
-  /* Ajustes extra para pantallas muy pequeñas */
-  @media (max-width:380px){
-    .cc-card{padding:22px 16px;border-radius:24px;}
-    .cc-amount{font-size:1.6rem;}
-    .cc-select{font-size:1.05rem;}
-    .cc-swap{width:48px;height:48px;}
-    .cc-quick{font-size:.72rem;padding:5px 8px;}
-    .cc-traffic{padding:10px 12px;}
-    .cc-traffic-status{font-size:.85rem;}
-    .cc-traffic-clock{font-size:.72rem;}
-    .cc-modal-content{padding:24px 18px 20px;}
-    .cc-modal-title{font-size:1.1rem;}
-    .cc-timeline-labels{font-size:.62rem;}
-    .cc-legend-item{padding:11px 12px;}
-    .cc-legend-item strong{font-size:.86rem;}
-    .cc-legend-item p{font-size:.78rem;}
-    .wc-res-main .val { font-size: 2rem; }
-    .wc-res-sub .val { font-size: 1rem; }
-    .wc-input-wrap input { font-size: 1rem; padding: 8px 6px; }
-    .wc-input-wrap select { padding: 0 4px; font-size: 0.75rem; }
+  .wc-res-card .wc-res-val {
+    font-size: var(--fs-lg);
+    font-weight: 900;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  .clear-btn {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 14px;
+    border-radius: 12px;
+    border: 2px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .clear-btn:active {
+    background: var(--bg);
+  }
+
+  /* ===== MODAL DE HORARIOS (ACCESIBLE) ===== */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+
+  .modal.is-open {
+    display: flex;
+  }
+
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+  }
+
+  .modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border-radius: 22px;
+    padding: 22px 18px 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .modal-title {
+    margin: 0;
+    font-size: var(--fs-xl);
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .modal-close {
+    min-width: 46px;
+    min-height: 46px;
+    border-radius: 12px;
+    border: 2px solid var(--border-strong);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .modal-subtitle {
+    margin: 0 0 18px;
+    font-size: var(--fs-base);
+    color: var(--ink-secondary);
+  }
+
+  .modal-subtitle strong {
+    color: var(--accent-dark);
+    font-weight: 800;
+  }
+
+  .timeline {
+    margin-bottom: 10px;
+  }
+
+  .timeline-bar {
+    position: relative;
+    display: flex;
+    height: 28px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1.5px solid rgba(15, 23, 42, 0.15);
+  }
+
+  .timeline-bar .seg { height: 100%; }
+  .timeline-bar .seg.red { background: var(--red-dot); }
+  .timeline-bar .seg.yellow { background: var(--yellow-dot); }
+  .timeline-bar .seg.green { background: var(--green-dot); }
+
+  .timeline-marker {
+    position: absolute;
+    top: -2px;
+    bottom: -2px;
+    width: 4px;
+    background: var(--ink);
+    box-shadow: 0 0 0 2px #ffffff;
+    transform: translateX(-50%);
+    display: none;
+    z-index: 2;
+  }
+  .timeline-marker.is-visible { display: block; }
+
+  .timeline-labels {
+    position: relative;
+    height: 22px;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-secondary);
+  }
+
+  .timeline-labels span {
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .timeline-labels span.first { transform: none; }
+
+  .timeline-note {
+    margin: 0 0 16px;
+    text-align: center;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .legend {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .legend-item {
+    display: flex;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    align-items: flex-start;
+  }
+
+  .legend-item.green-item { background: var(--green-bg); border-color: var(--green-border); }
+  .legend-item.yellow-item { background: var(--yellow-bg); border-color: var(--yellow-border); }
+  .legend-item.red-item { background: var(--red-bg); border-color: var(--red-border); }
+
+  .legend-item strong {
+    display: block;
+    font-size: var(--fs-base);
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .legend-item p {
+    margin: 0;
+    font-size: var(--fs-sm);
+    color: var(--ink-secondary);
+    line-height: 1.45;
+  }
+
+  .modal-note {
+    margin: 0 0 16px;
+    font-size: var(--fs-sm);
+    color: var(--ink-secondary);
+    background: var(--surface-soft);
+    border-left: 4px solid var(--accent);
+    padding: 12px 14px;
+    border-radius: 10px;
+  }
+
+  .modal-ok-btn {
+    width: 100%;
+    min-height: 52px;
+    border-radius: 14px;
+    border: none;
+    background: var(--accent);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: var(--fs-base);
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Ajustes para pantallas estrechas o modo texto grande */
+  @media (max-width: 390px) {
+    .card { padding: 16px 14px; }
+    .calc-grid-2 { grid-template-columns: 1fr; }
+    .wc-res-subgrid { grid-template-columns: 1fr; }
+    .quick-row { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
-<div class="cc-card">
-
-  <!-- ===== SEMÁFORO ===== -->
-  <div class="cc-traffic" id="trafficPanel">
-    <div class="cc-traffic-info">
-      <span class="cc-traffic-label">Mercado chino</span>
-      <div class="cc-traffic-status">
-        <span class="cc-traffic-light" id="trafficLight"></span>
-        <span id="trafficText">Calculando…</span>
-      </div>
+<main class="app-shell">
+  <!-- BARRA SUPERIOR CON CONTROL DE TAMAÑO DE TEXTO -->
+  <header class="top-bar">
+    <div class="app-brand">
+      <span aria-hidden="true">🇨🇳</span>
+      <span>Guía China</span>
     </div>
-    <div class="cc-traffic-clock">
-      <div><strong id="chinaTime">--:--</strong></div>
-      <div style="font-size:.7rem;font-weight:500;color:#94a3b8;">hora China (UTC+8)</div>
-    </div>
-  </div>
+    <button type="button" id="textSizeBtn" class="text-size-btn" aria-pressed="false">
+      <span aria-hidden="true">🔍</span>
+      <span id="textSizeLabel">Letra grande</span>
+    </button>
+  </header>
 
-  <!-- ===== SWITCH (TABS) ===== -->
-  <div class="cc-tabs">
-    <button class="cc-tab active" data-target="tab-conversor">Conversor</button>
-    <button class="cc-tab" data-target="tab-calculadora">CBM y Peso</button>
-  </div>
-
-  <!-- ===== CONTENIDO 1: CONVERSOR ===== -->
-  <div id="tab-conversor" class="cc-tab-content active">
-    <div class="cc-head">
-      <span class="cc-emoji">💱</span>
-      <h1>Conversor de divisas</h1>
-    </div>
-
-    <label class="cc-label" for="amount">Monto</label>
-    <input id="amount" class="cc-amount" type="number" inputmode="decimal"
-           min="0" step="any" value="100" autocomplete="off">
-
-    <div class="cc-fields">
-      <div>
-        <div class="cc-label-row">
-          <label class="cc-label" for="from">De</label>
-          <div class="cc-quick-group">
-            <button type="button" class="cc-quick" data-target="from" data-code="USD">🇺🇸 USD</button>
-            <button type="button" class="cc-quick" data-target="from" data-code="CNY">🇨🇳 CNY/RMB</button>
+  <section class="card">
+    <!-- SEMÁFORO DE HORARIO EN CHINA -->
+    <div class="traffic-card" id="trafficPanel" aria-live="polite">
+      <div class="traffic-top">
+        <div class="traffic-status-wrap">
+          <span class="traffic-dot" id="trafficLight" aria-hidden="true"></span>
+          <div>
+            <span class="traffic-eyebrow">Mercado chino ahora</span>
+            <span class="traffic-title" id="trafficText">Calculando horario…</span>
           </div>
         </div>
-        <select id="from" class="cc-select"></select>
+        <div class="traffic-clock">
+          <span class="traffic-clock-time" id="chinaTime">--:--</span>
+          <span class="traffic-clock-sub">Hora China</span>
+        </div>
       </div>
-
-      <button id="swap" class="cc-swap" type="button" aria-label="Intercambiar divisas">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="2.4"
-             stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/>
-        </svg>
+      <button type="button" id="infoBtn" class="traffic-help-btn">
+        <span aria-hidden="true">🚦</span>
+        <span>Ver guía de horarios de China</span>
       </button>
+    </div>
 
-      <div>
-        <div class="cc-label-row">
-          <label class="cc-label" for="to">A</label>
-          <div class="cc-quick-group">
-            <button type="button" class="cc-quick" data-target="to" data-code="USD">🇺🇸 USD</button>
-            <button type="button" class="cc-quick" data-target="to" data-code="CNY">🇨🇳 CNY/RMB</button>
+    <!-- PESTAÑAS PRINCIPALES -->
+    <nav class="tabs" role="tablist" aria-label="Herramientas">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-target="tab-conversor">
+        <span aria-hidden="true">💱</span>
+        <span>Divisas</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="tab-calculadora">
+        <span aria-hidden="true">📦</span>
+        <span>CBM y Peso</span>
+      </button>
+    </nav>
+
+    <!-- =====================================================
+         PESTAÑA 1: CONVERSOR DE DIVISAS
+         ===================================================== -->
+    <div id="tab-conversor" class="tab-panel active" role="tabpanel">
+      <div class="section-head">
+        <h1>Conversor de monedas</h1>
+        <p>Escribe el monto y elige la moneda de origen y destino.</p>
+      </div>
+
+      <!-- MONTO -->
+      <div class="field-block">
+        <label class="field-label" for="amount">
+          1. Monto a convertir en <span id="amountCurrencyName" class="field-sub">Yuan chino (CNY)</span>
+        </label>
+        <div class="amount-box">
+          <div class="amount-prefix" id="amountPrefix" aria-hidden="true">🇨🇳 ¥</div>
+          <input
+            id="amount"
+            class="amount-input"
+            type="number"
+            inputmode="decimal"
+            min="0"
+            step="any"
+            value="100"
+            placeholder="0"
+            autocomplete="off"
+          >
+        </div>
+      </div>
+
+      <!-- MONEDA DE ORIGEN (DE) -->
+      <div class="field-block">
+        <label class="field-label" for="from">2. Moneda que tienes (De)</label>
+        <div class="quick-row">
+          <button type="button" class="quick-btn" data-target="from" data-code="CNY">🇨🇳 Yuan (CNY)</button>
+          <button type="button" class="quick-btn" data-target="from" data-code="USD">🇺🇸 Dólar (USD)</button>
+        </div>
+        <select id="from" class="currency-select" aria-label="Moneda de origen"></select>
+      </div>
+
+      <!-- BOTÓN INTERCAMBIAR -->
+      <div class="swap-wrap">
+        <button id="swap" class="swap-btn" type="button">
+          <span class="swap-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 4v16M7 20l-4-4M7 20l4-4M17 20V4M17 4l-4 4M17 4l4 4"/>
+            </svg>
+          </span>
+          <span>Intercambiar monedas</span>
+        </button>
+      </div>
+
+      <!-- MONEDA DE DESTINO (A) -->
+      <div class="field-block">
+        <label class="field-label" for="to">3. Moneda a la que conviertes (A)</label>
+        <div class="quick-row">
+          <button type="button" class="quick-btn" data-target="to" data-code="USD">🇺🇸 Dólar (USD)</button>
+          <button type="button" class="quick-btn" data-target="to" data-code="CNY">🇨🇳 Yuan (CNY)</button>
+        </div>
+        <select id="to" class="currency-select" aria-label="Moneda de destino"></select>
+      </div>
+
+      <!-- RESULTADO CLARO -->
+      <div class="result-box" aria-live="polite">
+        <div id="resultFromSummary" class="result-from-summary">100 Yuanes chinos (CNY) equivalen a:</div>
+        <div id="result" class="result-value">—</div>
+        <div id="resultCurrencyPill" class="result-currency-pill">🇺🇸 Dólar estadounidense (USD)</div>
+        <div id="rate" class="result-rate">Cargando tasa de cambio…</div>
+      </div>
+
+      <div class="rate-footer">
+        <span id="updated">Actualizando tasa…</span>
+        <button type="button" id="refreshRateBtn" class="refresh-btn">↻ Actualizar tasa</button>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         PESTAÑA 2: CALCULADORA DE PESO Y CBM
+         ===================================================== -->
+    <div id="tab-calculadora" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <h1>Calculadora de peso y CBM</h1>
+        <p>Calcula el volumen (m³) y el peso total de tus cajas o productos.</p>
+      </div>
+
+      <div class="calc-grid-2">
+        <div>
+          <label class="field-label" for="wc-qty">Cantidad de cajas</label>
+          <div class="input-wrap">
+            <input type="number" id="wc-qty" value="1" min="1" step="1" inputmode="numeric">
           </div>
         </div>
-        <select id="to" class="cc-select"></select>
+
+        <div>
+          <label class="field-label" for="wc-weight">Peso por unidad</label>
+          <div class="input-wrap">
+            <input type="number" id="wc-weight" value="" min="0" step="any" placeholder="0" inputmode="decimal">
+            <select id="wc-unit" class="unit-select" aria-label="Unidad de peso">
+              <option value="kg">kg</option>
+              <option value="gr">gr</option>
+            </select>
+          </div>
+        </div>
       </div>
+
+      <div class="field-label">Medidas de una caja (en centímetros)</div>
+      <div class="calc-grid-3">
+        <div>
+          <label class="dim-label" for="wc-alto">Alto (cm)</label>
+          <div class="input-wrap">
+            <input type="number" id="wc-alto" placeholder="0" min="0" step="any" inputmode="decimal">
+          </div>
+        </div>
+        <div>
+          <label class="dim-label" for="wc-ancho">Ancho (cm)</label>
+          <div class="input-wrap">
+            <input type="number" id="wc-ancho" placeholder="0" min="0" step="any" inputmode="decimal">
+          </div>
+        </div>
+        <div>
+          <label class="dim-label" for="wc-largo">Largo (cm)</label>
+          <div class="input-wrap">
+            <input type="number" id="wc-largo" placeholder="0" min="0" step="any" inputmode="decimal">
+          </div>
+        </div>
+      </div>
+
+      <div class="wc-results" aria-live="polite">
+        <div class="wc-res-main">
+          <span class="wc-res-label">Volumen Total (CBM / m³)</span>
+          <span class="wc-res-big" id="wc-res-cbm">0,0000 CBM</span>
+        </div>
+        <div class="wc-res-subgrid">
+          <div class="wc-res-card">
+            <span class="wc-res-label">Peso Físico Total</span>
+            <span class="wc-res-val" id="wc-res-total">0 kg</span>
+          </div>
+          <div class="wc-res-card">
+            <span class="wc-res-label">Peso Volumétrico</span>
+            <span class="wc-res-val" id="wc-res-vol">0 kg</span>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="wc-clear" class="clear-btn">Limpiar medidas y peso</button>
+    </div>
+  </section>
+</main>
+
+<!-- ===== MODAL GUÍA DE HORARIOS ===== -->
+<div id="infoModal" class="modal" aria-hidden="true">
+  <div class="modal-backdrop"></div>
+  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <h2 id="modalTitle" class="modal-title">🚦 Horarios en China</h2>
+      <button type="button" class="modal-close" id="modalClose" aria-label="Cerrar ventana">×</button>
     </div>
 
-    <div class="cc-result">
-      <div class="cc-result-label">Resultado</div>
-      <div id="result" class="cc-result-value" aria-live="polite">—</div>
-      <div id="rate" class="cc-rate">Cargando tasa…</div>
-    </div>
+    <p class="modal-subtitle">Hora actual en China (UTC+8): <strong id="modalChinaTime">--:--</strong></p>
 
-    <div class="cc-foot">Tasa de referencia · <span id="updated">cargando…</span></div>
-  </div>
-
-  <!-- ===== CONTENIDO 2: CALCULADORA ===== -->
-  <div id="tab-calculadora" class="cc-tab-content">
-    <div class="cc-head">
-      <span class="cc-emoji">📦</span>
-      <h1>Calculadora de peso y CBM</h1>
-    </div>
-
-    <div class="wc-row">
-      <div class="wc-input-group">
-        <label>Cantidad</label>
-        <div class="wc-input-wrap">
-          <input type="number" id="wc-qty" value="1" min="1" step="1">
-        </div>
-      </div>
-      <div class="wc-input-group" style="flex: 1.5;">
-        <label>Peso unitario</label>
-        <div class="wc-input-wrap">
-          <input type="number" id="wc-weight" value="0" min="0" step="any" placeholder="0.00">
-          <select id="wc-unit">
-            <option value="kg">kg</option>
-            <option value="gr">gr</option>
-          </select>
-        </div>
-      </div>
-    </div>
-
-    <label style="font-size: 0.75rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; display: block; text-transform: uppercase;">Dimensiones por unidad (cm)</label>
-    <div class="wc-dims">
-      <div class="wc-input-group">
-        <div class="wc-input-wrap">
-          <input type="number" id="wc-alto" placeholder="Alto" min="0" step="any">
-        </div>
-      </div>
-      <div class="wc-input-group">
-        <div class="wc-input-wrap">
-          <input type="number" id="wc-ancho" placeholder="Ancho" min="0" step="any">
-        </div>
-      </div>
-      <div class="wc-input-group">
-        <div class="wc-input-wrap">
-          <input type="number" id="wc-largo" placeholder="Largo" min="0" step="any">
-        </div>
-      </div>
-    </div>
-
-       <!-- Resultados mejorados -->
-    <div class="wc-results">
-      <div class="wc-res-main">
-        <span class="label">CBM Total (m³)</span>
-        <span class="val" id="wc-res-cbm">0.0000 CBM</span>
-      </div>
-      <div class="wc-res-row">
-        <div class="wc-res-sub">
-          <span class="label">Peso Total Físico</span>
-          <span class="val" id="wc-res-total">0 kg</span>
-        </div>
-        <div class="wc-res-sub">
-          <span class="label">Peso Volumétrico</span>
-          <span class="val" id="wc-res-vol">0 kg</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Botón info -->
-  <button id="infoBtn" class="cc-info-btn" type="button" aria-label="Información del semáforo">!</button>
-</div>
-
-<!-- ===== MODAL INFO ===== -->
-<div id="infoModal" class="cc-modal" aria-hidden="true">
-  <div class="cc-modal-backdrop"></div>
-  <div class="cc-modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="cc-modal-close" id="modalClose" aria-label="Cerrar">×</button>
-
-    <h2 id="modalTitle" class="cc-modal-title">🚦 Semáforo de negociación</h2>
-    <p class="cc-modal-subtitle">Hora actual en China (UTC+8): <strong id="modalChinaTime">--:--</strong></p>
-
-    <div class="cc-timeline">
-      <div class="cc-timeline-bar">
+    <div class="timeline">
+      <div class="timeline-bar">
         <div class="seg red" style="flex:60"></div>
         <div class="seg yellow" style="flex:30"></div>
         <div class="seg green" style="flex:120"></div>
@@ -756,9 +1176,9 @@
         <div class="seg green" style="flex:150"></div>
         <div class="seg yellow" style="flex:90"></div>
         <div class="seg red" style="flex:60"></div>
-        <div class="cc-timeline-marker" id="timelineMarker"></div>
+        <div class="timeline-marker" id="timelineMarker"></div>
       </div>
-      <div class="cc-timeline-labels">
+      <div class="timeline-labels">
         <span class="first" style="left:0%">8h</span>
         <span style="left:18.18%">10h</span>
         <span style="left:36.36%">12h</span>
@@ -767,54 +1187,105 @@
         <span style="left:90.91%">18h</span>
       </div>
     </div>
-    <p class="cc-timeline-note">Lunes a viernes · fines de semana cerrado</p>
+    <p class="timeline-note">Lunes a viernes · Sábados y domingos cerrado</p>
 
-    <div class="cc-legend">
-      <div class="cc-legend-item green-item">
-        <span class="cc-traffic-light green"></span>
+    <div class="legend">
+      <div class="legend-item green-item">
+        <span class="traffic-dot green" aria-hidden="true"></span>
         <div>
-          <strong>Verde — Hora clave</strong>
-          <p>Máxima respuesta en <b>1688, Taobao, Pinduoduo y Wandou</b>. <b>9:30–11:30</b> y <b>14:00–16:30</b> (lun–vie).</p>
+          <strong>Verde: Mejor hora para escribir</strong>
+          <p>Máxima atención en 1688, Taobao, Pinduoduo y Wandou. De <strong>9:30 a 11:30</strong> y de <strong>14:00 a 16:30</strong> (lunes a viernes).</p>
         </div>
       </div>
-      <div class="cc-legend-item yellow-item">
-        <span class="cc-traffic-light yellow"></span>
+      <div class="legend-item yellow-item">
+        <span class="traffic-dot yellow" aria-hidden="true"></span>
         <div>
-          <strong>Amarillo — Abierto, horario valle</strong>
-          <p>Dentro del horario comercial (9:00–18:00) pero fuera de las franjas de mayor actividad. Respuesta más lenta.</p>
+          <strong>Amarillo: Abierto, respuesta más lenta</strong>
+          <p>Dentro del horario laboral (9:00 a 18:00), pero en pausa de almuerzo o inicio/cierre de jornada.</p>
         </div>
       </div>
-      <div class="cc-legend-item red-item">
-        <span class="cc-traffic-light red"></span>
+      <div class="legend-item red-item">
+        <span class="traffic-dot red" aria-hidden="true"></span>
         <div>
-          <strong>Rojo — Cerrado</strong>
-          <p>Antes de las 9:00, después de las 18:00 o fines de semana. No hay atención al cliente.</p>
+          <strong>Rojo: Cerrado</strong>
+          <p>Antes de las 9:00, después de las 18:00 o en fines de semana. No hay atención.</p>
         </div>
       </div>
     </div>
 
-    <p class="cc-modal-note">💡 Las horas se calculan automáticamente en la zona horaria oficial de China (UTC+8), sin importar dónde estés.</p>
+    <p class="modal-note">La hora se calcula automáticamente según la hora oficial de China (UTC+8), sin importar en qué país te encuentres.</p>
+    <button type="button" id="modalOkBtn" class="modal-ok-btn">Entendido, cerrar</button>
   </div>
 </div>
 
 <script>
 (function(){
+  'use strict';
+
   /* ==========================================================
-     1. HORA CHINA + SEMÁFORO
+     0. UTILIDADES DE PERSISTENCIA (localStorage)
      ========================================================== */
+  const STORAGE_KEY = 'guia_china_state_v2';
+  const RATES_KEY   = 'guia_china_rates_v2';
+
+  function loadState() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveState(partial) {
+    try {
+      const current = loadState();
+      const next = Object.assign({}, current, partial);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch (e) {
+      // Silencioso si localStorage está restringido
+    }
+  }
+
+  const saved = loadState();
+
+  /* ==========================================================
+     1. CONTROL DE TAMAÑO DE TEXTO (MODO ADULTOS MAYORES)
+     ========================================================== */
+  const textSizeBtn = document.getElementById('textSizeBtn');
+  const textSizeLabel = document.getElementById('textSizeLabel');
+
+  function applyTextSize(isLarge) {
+    document.documentElement.classList.toggle('large-text', Boolean(isLarge));
+    textSizeBtn.classList.toggle('is-large', Boolean(isLarge));
+    textSizeBtn.setAttribute('aria-pressed', isLarge ? 'true' : 'false');
+    textSizeLabel.textContent = isLarge ? 'Letra normal' : 'Letra grande';
+  }
+
+  applyTextSize(Boolean(saved.largeText));
+
+  textSizeBtn.addEventListener('click', function() {
+    const next = !document.documentElement.classList.contains('large-text');
+    applyTextSize(next);
+    saveState({ largeText: next });
+  });
+
+  /* ==========================================================
+     2. HORA CHINA + SEMÁFORO
+     ========================================================== */
+  const trafficPanel   = document.getElementById('trafficPanel');
   const trafficLightEl = document.getElementById('trafficLight');
   const trafficTextEl  = document.getElementById('trafficText');
   const chinaTimeEl    = document.getElementById('chinaTime');
   const modalChinaTime = document.getElementById('modalChinaTime');
   const timelineMarker = document.getElementById('timelineMarker');
 
-  function getChinaTime(){
+  function getChinaTime() {
     return new Date(Date.now() + 8 * 3600000);
   }
 
-  function updateTimelineMarker(totalMins){
+  function updateTimelineMarker(totalMins) {
     if (!timelineMarker) return;
-    if (totalMins >= 480 && totalMins <= 1140){       
+    if (totalMins >= 480 && totalMins <= 1140) {
       timelineMarker.style.left = ((totalMins - 480) / 660 * 100) + '%';
       timelineMarker.classList.add('is-visible');
     } else {
@@ -822,34 +1293,36 @@
     }
   }
 
-  function updateTrafficLight(){
+  function updateTrafficLight() {
     const ct    = getChinaTime();
-    const day   = ct.getUTCDay();        
+    const day   = ct.getUTCDay();
     const hours = ct.getUTCHours();
     const mins  = ct.getUTCMinutes();
     const total = hours * 60 + mins;
 
-    const hhmm = String(hours).padStart(2,'0') + ':' + String(mins).padStart(2,'0');
+    const hhmm = String(hours).padStart(2, '0') + ':' + String(mins).padStart(2, '0');
     chinaTimeEl.textContent = hhmm;
     if (modalChinaTime) modalChinaTime.textContent = hhmm;
     updateTimelineMarker(total);
 
     const isWeekend = (day === 0 || day === 6);
     const OPEN = 9 * 60, CLOSE = 18 * 60;
-    const K1S = 9*60 + 30, K1E = 11*60 + 30;
-    const K2S = 14*60,     K2E = 16*60 + 30;
+    const K1S = 9 * 60 + 30, K1E = 11 * 60 + 30;
+    const K2S = 14 * 60,     K2E = 16 * 60 + 30;
 
     let color, text;
-    if (isWeekend){
-      color = 'red';    text = 'Fin de semana · Cerrado';
-    } else if (total < OPEN || total >= CLOSE){
-      color = 'red';    text = total < OPEN ? 'Antes de abrir' : 'Fuera de horario';
-    } else if ((total >= K1S && total <= K1E) || (total >= K2S && total <= K2E)){
+    if (isWeekend) {
+      color = 'red';    text = 'Cerrado (Fin de semana)';
+    } else if (total < OPEN || total >= CLOSE) {
+      color = 'red';    text = total < OPEN ? 'Cerrado (Abre a las 9:00)' : 'Cerrado (Fuera de horario)';
+    } else if ((total >= K1S && total <= K1E) || (total >= K2S && total <= K2E)) {
       color = 'green';  text = 'Hora clave · Negocia ahora';
     } else {
-      color = 'yellow'; text = 'Abierto · Horario valle';
+      color = 'yellow'; text = 'Abierto · Respuesta más lenta';
     }
-    trafficLightEl.className = 'cc-traffic-light ' + color;
+
+    trafficLightEl.className = 'traffic-dot ' + color;
+    trafficPanel.className   = 'traffic-card status-' + color;
     trafficTextEl.textContent = text;
   }
 
@@ -857,87 +1330,142 @@
   setInterval(updateTrafficLight, 30000);
 
   /* ==========================================================
-     2. TABS (SWITCH)
+     3. PESTAÑAS (DIVISAS / CBM Y PESO)
      ========================================================== */
-  const tabs = document.querySelectorAll('.cc-tab');
-  const contents = document.querySelectorAll('.cc-tab-content');
+  const tabBtns   = document.querySelectorAll('.tab-btn');
+  const tabPanels = document.querySelectorAll('.tab-panel');
 
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      contents.forEach(c => c.classList.remove('active'));
-      
-      tab.classList.add('active');
-      const targetId = tab.dataset.target;
-      document.getElementById(targetId).classList.add('active');
+  function activateTab(targetId) {
+    tabBtns.forEach(function(btn) {
+      const isMatch = btn.dataset.target === targetId;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+    tabPanels.forEach(function(panel) {
+      panel.classList.toggle('active', panel.id === targetId);
+    });
+    saveState({ activeTab: targetId });
+  }
 
-      // Si se abre la calculadora, reiniciar cantidad a 1
-      if (targetId === 'tab-calculadora') {
-        document.getElementById('wc-qty').value = '1';
-        calcWeight(); // Recalcular resultados
-      }
+  tabBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      activateTab(btn.dataset.target);
     });
   });
 
-  /* ==========================================================
-     3. MODAL
-     ========================================================== */
-  const infoBtn  = document.getElementById('infoBtn');
-  const infoModal = document.getElementById('infoModal');
-  const modalClose = document.getElementById('modalClose');
+  if (saved.activeTab && document.getElementById(saved.activeTab)) {
+    activateTab(saved.activeTab);
+  }
 
-  function openModal(){
-    updateTrafficLight();               
+  /* ==========================================================
+     4. MODAL DE HORARIOS
+     ========================================================== */
+  const infoBtn    = document.getElementById('infoBtn');
+  const infoModal  = document.getElementById('infoModal');
+  const modalClose = document.getElementById('modalClose');
+  const modalOkBtn = document.getElementById('modalOkBtn');
+
+  function openModal() {
+    updateTrafficLight();
     infoModal.classList.add('is-open');
-    infoModal.setAttribute('aria-hidden','false');
+    infoModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
   }
-  function closeModal(){
+
+  function closeModal() {
     infoModal.classList.remove('is-open');
-    infoModal.setAttribute('aria-hidden','true');
+    infoModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
+
   infoBtn.addEventListener('click', openModal);
   modalClose.addEventListener('click', closeModal);
-  infoModal.querySelector('.cc-modal-backdrop').addEventListener('click', closeModal);
-  document.addEventListener('keydown', function(e){
+  modalOkBtn.addEventListener('click', closeModal);
+  infoModal.querySelector('.modal-backdrop').addEventListener('click', closeModal);
+  document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape' && infoModal.classList.contains('is-open')) closeModal();
   });
 
   /* ==========================================================
-     4. CONVERSOR DE DIVISAS
+     5. CONVERSOR DE DIVISAS (CLARIDAD TOTAL + RESPALDO OFFLINE)
      ========================================================== */
   const CURRENCIES = {
-    USD:'Dólar estadounidense', EUR:'Euro', VES:'Bolívar venezolano',
-    COP:'Peso colombiano', ARS:'Peso argentino', CLP:'Peso chileno',
-    PEN:'Sol peruano', MXN:'Peso mexicano', BRL:'Real brasileño',
-    UYU:'Peso uruguayo', BOB:'Boliviano', PYG:'Guaraní paraguayo',
-    DOP:'Peso dominicano', GTQ:'Quetzal guatemalteco', CRC:'Colón costarricense',
-    HNL:'Lempira hondureño', NIO:'Córdoba nicaragüense', PAB:'Balboa panameño',
-    GBP:'Libra esterlina', CAD:'Dólar canadiense', AUD:'Dólar australiano',
-    CHF:'Franco suizo', JPY:'Yen japonés', CNY:'Yuan chino / Renminbi',
-    INR:'Rupia india', TRY:'Lira turca', RUB:'Rublo ruso',
-    ZAR:'Rand sudafricano', SEK:'Corona sueca', NOK:'Corona noruega',
-    DKK:'Corona danesa', PLN:'Zloty polaco', CZK:'Corona checa',
-    HUF:'Forinto húngaro', ILS:'Nuevo shéquel', KRW:'Won surcoreano',
-    SGD:'Dólar de Singapur', HKD:'Dólar de Hong Kong', NZD:'Dólar neozelandés',
-    THB:'Baht tailandés', PHP:'Peso filipino', MYR:'Ringgit malasio',
-    IDR:'Rupia indonesia', AED:'Dirham emiratí', SAR:'Riyal saudí',
-    EGP:'Libra egipcia', NGN:'Naira nigeriana', KES:'Chelín keniano'
+    CNY: { name: 'Yuan chino',           code: 'CNY / RMB', short: 'RMB', flag: '🇨🇳', sym: '¥'   },
+    USD: { name: 'Dólar estadounidense', code: 'USD',       short: 'USD', flag: '🇺🇸', sym: '$'   },
+    EUR: { name: 'Euro',                 code: 'EUR',       short: 'EUR', flag: '🇪🇺', sym: '€'   },
+    VES: { name: 'Bolívar venezolano',   code: 'VES',       short: 'VES', flag: '🇻🇪', sym: 'Bs.' },
+    COP: { name: 'Peso colombiano',      code: 'COP',       short: 'COP', flag: '🇨🇴', sym: '$'   },
+    MXN: { name: 'Peso mexicano',        code: 'MXN',       short: 'MXN', flag: '🇲🇽', sym: '$'   },
+    ARS: { name: 'Peso argentino',       code: 'ARS',       short: 'ARS', flag: '🇦🇷', sym: '$'   },
+    CLP: { name: 'Peso chileno',         code: 'CLP',       short: 'CLP', flag: '🇨🇱', sym: '$'   },
+    PEN: { name: 'Sol peruano',          code: 'PEN',       short: 'PEN', flag: '🇵🇪', sym: 'S/'  },
+    BRL: { name: 'Real brasileño',       code: 'BRL',       short: 'BRL', flag: '🇧🇷', sym: 'R$'  },
+    UYU: { name: 'Peso uruguayo',        code: 'UYU',       short: 'UYU', flag: '🇺🇾', sym: '$'   },
+    BOB: { name: 'Boliviano',            code: 'BOB',       short: 'BOB', flag: '🇧🇴', sym: 'Bs'  },
+    PYG: { name: 'Guaraní paraguayo',    code: 'PYG',       short: 'PYG', flag: '🇵🇾', sym: '₲'   },
+    DOP: { name: 'Peso dominicano',      code: 'DOP',       short: 'DOP', flag: '🇩🇴', sym: 'RD$' },
+    GTQ: { name: 'Quetzal guatemalteco', code: 'GTQ',       short: 'GTQ', flag: '🇬🇹', sym: 'Q'   },
+    CRC: { name: 'Colón costarricense',  code: 'CRC',       short: 'CRC', flag: '🇨🇷', sym: '₡'   },
+    HNL: { name: 'Lempira hondureño',    code: 'HNL',       short: 'HNL', flag: '🇭🇳', sym: 'L'   },
+    NIO: { name: 'Córdoba nicaragüense', code: 'NIO',       short: 'NIO', flag: '🇳🇮', sym: 'C$'  },
+    PAB: { name: 'Balboa panameño',      code: 'PAB',       short: 'PAB', flag: '🇵🇦', sym: 'B/.' },
+    GBP: { name: 'Libra esterlina',      code: 'GBP',       short: 'GBP', flag: '🇬🇧', sym: '£'   },
+    CAD: { name: 'Dólar canadiense',     code: 'CAD',       short: 'CAD', flag: '🇨🇦', sym: 'CA$' },
+    AUD: { name: 'Dólar australiano',    code: 'AUD',       short: 'AUD', flag: '🇦🇺', sym: 'A$'  },
+    CHF: { name: 'Franco suizo',         code: 'CHF',       short: 'CHF', flag: '🇨🇭', sym: 'CHF' },
+    JPY: { name: 'Yen japonés',          code: 'JPY',       short: 'JPY', flag: '🇯🇵', sym: '¥'   },
+    HKD: { name: 'Dólar de Hong Kong',   code: 'HKD',       short: 'HKD', flag: '🇭🇰', sym: 'HK$' },
+    SGD: { name: 'Dólar de Singapur',    code: 'SGD',       short: 'SGD', flag: '🇸🇬', sym: 'S$'  },
+    KRW: { name: 'Won surcoreano',       code: 'KRW',       short: 'KRW', flag: '🇰🇷', sym: '₩'   },
+    INR: { name: 'Rupia india',          code: 'INR',       short: 'INR', flag: '🇮🇳', sym: '₹'   },
+    TRY: { name: 'Lira turca',           code: 'TRY',       short: 'TRY', flag: '🇹🇷', sym: '₺'   },
+    RUB: { name: 'Rublo ruso',           code: 'RUB',       short: 'RUB', flag: '🇷🇺', sym: '₽'   },
+    AED: { name: 'Dirham emiratí',       code: 'AED',       short: 'AED', flag: '🇦🇪', sym: 'د.إ' }
   };
 
-  const amountEl = document.getElementById('amount');
-  const fromEl   = document.getElementById('from');
-  const toEl     = document.getElementById('to');
-  const swapEl   = document.getElementById('swap');
-  const resultEl = document.getElementById('result');
-  const rateEl   = document.getElementById('rate');
-  const updatedEl= document.getElementById('updated');
+  // Tasas aproximadas de respaldo por si se abre sin internet la primera vez
+  const FALLBACK_RATES = {
+    USD: 1, CNY: 7.25, EUR: 0.92, VES: 48.0, COP: 4200, MXN: 20.0,
+    ARS: 1000, CLP: 950, PEN: 3.75, BRL: 5.8, UYU: 42.0, BOB: 6.91,
+    PYG: 7800, DOP: 60.0, GTQ: 7.72, CRC: 515, HNL: 25.0, NIO: 36.8,
+    PAB: 1, GBP: 0.79, CAD: 1.40, AUD: 1.54, CHF: 0.88, JPY: 152,
+    HKD: 7.78, SGD: 1.34, KRW: 1390, INR: 84.5, TRY: 34.5, RUB: 98.0, AED: 3.67
+  };
+
+  const amountEl            = document.getElementById('amount');
+  const amountPrefixEl      = document.getElementById('amountPrefix');
+  const amountCurrencyName  = document.getElementById('amountCurrencyName');
+  const fromEl              = document.getElementById('from');
+  const toEl                = document.getElementById('to');
+  const swapEl              = document.getElementById('swap');
+  const resultEl            = document.getElementById('result');
+  const resultFromSummaryEl = document.getElementById('resultFromSummary');
+  const resultCurrencyPill  = document.getElementById('resultCurrencyPill');
+  const rateEl              = document.getElementById('rate');
+  const updatedEl           = document.getElementById('updated');
+  const refreshRateBtn      = document.getElementById('refreshRateBtn');
 
   let rates = null;
-  let lastFetchTime = 0; // Guarda el momento de la última actualización exitosa
+  let lastFetchTime = 0;
 
-  function digitsFor(n){
+  function loadCachedRates() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(RATES_KEY));
+      if (raw && raw.rates && raw.rates.USD && raw.rates.CNY) return raw;
+    } catch (e) {}
+    return null;
+  }
+
+  function saveCachedRates(rateObj, timestampMs) {
+    try {
+      localStorage.setItem(RATES_KEY, JSON.stringify({
+        rates: rateObj,
+        updatedAt: timestampMs
+      }));
+    } catch (e) {}
+  }
+
+  function digitsFor(n) {
     const a = Math.abs(n);
     if (a >= 1000)   return 0;
     if (a >= 1)      return 2;
@@ -945,142 +1473,195 @@
     if (a >= 0.0001) return 6;
     return 8;
   }
-  function fmt(n){
-    const s = n.toFixed(digitsFor(n));
-    return s.indexOf('.') !== -1 ? s.replace(/0+$/, '').replace(/\.$/, '') : s;
+
+  function fmtNumber(n) {
+    const d = digitsFor(n);
+    return n.toLocaleString('es-ES', {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: d
+    });
   }
-  function getRoundedRate(rate){
+
+  function getRoundedRate(rate) {
     if (!isFinite(rate)) return { value: rate, display: '—' };
-    if (rate >= 1 || rate < 0.001){
+    if (rate >= 1 || rate < 0.001) {
       const d = digitsFor(rate);
-      return { value: Number(rate.toFixed(d)), display: fmt(rate) };
+      const v = Number(rate.toFixed(d));
+      return { value: v, display: fmtNumber(v) };
     }
     const third = Math.floor(rate * 1000 + 1e-9) % 10;
-    if (third > 7){
-      const v = Number(rate.toFixed(2));
-      return { value: v, display: v.toFixed(3) };
-    }
-    const v = Number(rate.toFixed(3));
-    return { value: v, display: v.toFixed(3) };
+    const v = third > 7 ? Number(rate.toFixed(2)) : Number(rate.toFixed(3));
+    return {
+      value: v,
+      display: v.toLocaleString('es-ES', { minimumFractionDigits: 3, maximumFractionDigits: 3 })
+    };
   }
-  function fillSelect(sel, selected){
+
+  function fillSelect(sel, selected) {
     sel.innerHTML = '';
-    Object.keys(CURRENCIES).forEach(function(code){
+    Object.keys(CURRENCIES).forEach(function(code) {
       if (!rates[code]) return;
+      const c = CURRENCIES[code];
       const opt = document.createElement('option');
       opt.value = code;
-      // Reemplazar visualmente CNY por CNY/RMB en el desplegable
-      const displayCode = (code === 'CNY') ? 'CNY/RMB' : code;
-      opt.textContent = displayCode + ' · ' + CURRENCIES[code];
+      opt.textContent = c.flag + ' ' + c.name + ' (' + c.code + ')';
       sel.appendChild(opt);
     });
     if (rates[selected]) sel.value = selected;
   }
-  function syncQuickButtons(){
-    document.querySelectorAll('.cc-quick').forEach(function(btn){
+
+  function syncQuickButtons() {
+    document.querySelectorAll('.quick-btn').forEach(function(btn) {
       const sel = btn.dataset.target === 'from' ? fromEl : toEl;
       btn.classList.toggle('is-active', btn.dataset.code === sel.value);
     });
   }
-  function update(){
+
+  function updateCurrencyConversion() {
     if (!rates) return;
-    const amount = parseFloat(String(amountEl.value).replace(',', '.')) || 0;
-    const from = fromEl.value, to = toEl.value;
+    const rawVal = String(amountEl.value).replace(',', '.');
+    const amount = Math.max(0, parseFloat(rawVal) || 0);
+    const from = fromEl.value;
+    const to   = toEl.value;
     if (!rates[from] || !rates[to]) return;
 
-    const info = getRoundedRate(rates[to] / rates[from]);
-    const value = amount * info.value;
+    const fromInfo = CURRENCIES[from];
+    const toInfo   = CURRENCIES[to];
 
-    // Lógica visual: El resultado principal solo dice "RMB", pero la tasa dice "CNY/RMB"
-    const resultCurrency = (to === 'CNY') ? 'RMB' : to;
-    const fromDisplay = (from === 'CNY') ? 'CNY/RMB' : from;
-    const toDisplay = (to === 'CNY') ? 'CNY/RMB' : to;
+    // Actualizar indicadores visibles de la moneda de entrada
+    amountPrefixEl.textContent     = fromInfo.flag + ' ' + fromInfo.sym;
+    amountCurrencyName.textContent = fromInfo.name + ' (' + fromInfo.code + ')';
 
-    resultEl.textContent = fmt(value) + ' ' + resultCurrency; 
-    rateEl.textContent   = '1 ' + fromDisplay + ' = ' + info.display + ' ' + toDisplay;
+    // Cálculo
+    const rateInfo = getRoundedRate(rates[to] / rates[from]);
+    const converted = amount * rateInfo.value;
+
+    // Mostrar resultado inequívoco
+    resultFromSummaryEl.textContent =
+      fmtNumber(amount) + ' ' + fromInfo.name + ' (' + fromInfo.short + ') equivalen a:';
+
+    resultEl.textContent = toInfo.sym + ' ' + fmtNumber(converted);
+
+    resultCurrencyPill.textContent =
+      toInfo.flag + ' ' + toInfo.name + ' (' + toInfo.code + ')';
+
+    rateEl.textContent =
+      'Tasa actual: 1 ' + fromInfo.name + ' (' + fromInfo.short + ') = ' +
+      rateInfo.display + ' ' + toInfo.name + ' (' + toInfo.short + ')';
+
     syncQuickButtons();
+
+    saveState({
+      amount: amountEl.value,
+      from: from,
+      to: to
+    });
   }
 
-  let timer;
-  amountEl.addEventListener('input', function(){
-    clearTimeout(timer);
-    timer = setTimeout(update, 180);
+  let inputTimer;
+  amountEl.addEventListener('input', function() {
+    clearTimeout(inputTimer);
+    inputTimer = setTimeout(updateCurrencyConversion, 120);
   });
-  fromEl.addEventListener('change', update);
-  toEl.addEventListener('change', update);
+  fromEl.addEventListener('change', updateCurrencyConversion);
+  toEl.addEventListener('change', updateCurrencyConversion);
 
-  swapEl.addEventListener('click', function(){
+  swapEl.addEventListener('click', function() {
     const tmp = fromEl.value;
     fromEl.value = toEl.value;
     toEl.value = tmp;
     swapEl.classList.add('spin');
-    setTimeout(function(){ swapEl.classList.remove('spin'); }, 400);
-    update();
+    setTimeout(function() { swapEl.classList.remove('spin'); }, 360);
+    updateCurrencyConversion();
   });
 
-  document.querySelectorAll('.cc-quick').forEach(function(btn){
-    btn.addEventListener('click', function(){
+  document.querySelectorAll('.quick-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
       const sel = btn.dataset.target === 'from' ? fromEl : toEl;
       const code = btn.dataset.code;
-      if (Array.prototype.some.call(sel.options, function(o){ return o.value === code; })){
+      if (rates && rates[code]) {
         sel.value = code;
-        update();
+        updateCurrencyConversion();
       }
     });
   });
 
-  // --- FUNCIÓN PARA CARGAR Y ACTUALIZAR TASAS ---
+  function formatDateBadge(ms) {
+    const d = new Date(ms);
+    return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) + ' · ' +
+           d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function initCurrencySelectors(defaultFrom, defaultTo) {
+    if (saved.amount !== undefined && saved.amount !== '') {
+      amountEl.value = saved.amount;
+    }
+    fillSelect(fromEl, saved.from || defaultFrom);
+    fillSelect(toEl, saved.to || defaultTo);
+    updateCurrencyConversion();
+  }
+
   function cargarTasas(isFirstLoad) {
+    updatedEl.textContent = 'Actualizando tasa…';
     fetch('https://open.er-api.com/v6/latest/USD')
-      .then(function(r){ return r.json(); })
-      .then(function(data){
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
         if (data.result !== 'success' || !data.rates) throw new Error('API');
         rates = data.rates;
-        lastFetchTime = Date.now(); // Registrar el éxito de la actualización
-        
+        lastFetchTime = Date.now();
+        const serverMs = (data.time_last_update_unix || Date.now() / 1000) * 1000;
+        saveCachedRates(rates, serverMs);
+
         if (isFirstLoad) {
-          fillSelect(fromEl, 'CNY');
-          fillSelect(toEl, 'USD');
+          initCurrencySelectors('CNY', 'USD');
+        } else {
+          updateCurrencyConversion();
         }
-        
-        update();
-        
-        const d = new Date((data.time_last_update_unix || Date.now()/1000) * 1000);
-        updatedEl.textContent = 'actualizado ' +
-          d.toLocaleDateString('es', { day:'numeric', month:'short' }) + ' ' +
-          d.toLocaleTimeString('es', { hour: '2-digit', minute:'2-digit' });
+        updatedEl.textContent = 'Tasa actualizada: ' + formatDateBadge(serverMs);
       })
-      .catch(function(err){
-        console.warn("Error al cargar tasas:", err);
-        if (isFirstLoad) {
-          resultEl.textContent = '—';
-          rateEl.textContent = 'No se pudo cargar la tasa. Revisa tu conexión e intenta de nuevo.';
-          updatedEl.textContent = 'sin conexión';
+      .catch(function() {
+        const cached = loadCachedRates();
+        if (cached) {
+          rates = cached.rates;
+          if (isFirstLoad) initCurrencySelectors('CNY', 'USD');
+          else updateCurrencyConversion();
+          updatedEl.textContent = 'Sin conexión · Tasa guardada (' + formatDateBadge(cached.updatedAt) + ')';
+        } else {
+          rates = FALLBACK_RATES;
+          if (isFirstLoad) initCurrencySelectors('CNY', 'USD');
+          else updateCurrencyConversion();
+          updatedEl.textContent = 'Sin conexión · Usando tasa de referencia';
         }
       });
   }
 
-  // 1. Carga inicial al abrir
-  cargarTasas(true);
+  // Arranque inmediato con caché si existe, luego actualiza en segundo plano
+  const initialCache = loadCachedRates();
+  if (initialCache) {
+    rates = initialCache.rates;
+    initCurrencySelectors('CNY', 'USD');
+    updatedEl.textContent = 'Tasa guardada: ' + formatDateBadge(initialCache.updatedAt);
+    cargarTasas(false);
+  } else {
+    cargarTasas(true);
+  }
 
-  // 2. Actualización automática cada 2 horas (por si la dejan abierta mucho tiempo)
+  refreshRateBtn.addEventListener('click', function() {
+    cargarTasas(false);
+  });
+
   setInterval(function() {
-    cargarTasas(false); 
-  }, 7200000); // 2 horas
+    cargarTasas(false);
+  }, 7200000);
 
-  // 3. OPTIMIZACIÓN: Actualizar si el usuario vuelve a la pestaña (útil en móviles)
-  document.addEventListener("visibilitychange", function() {
-    if (document.visibilityState === "visible") {
-      // Si han pasado más de 30 minutos (1800000 ms) desde la última descarga, actualizamos
-      if (Date.now() - lastFetchTime > 1800000) {
-        cargarTasas(false);
-      }
+  document.addEventListener('visibilitychange', function() {
+    if (document.visibilityState === 'visible' && Date.now() - lastFetchTime > 1800000) {
+      cargarTasas(false);
     }
   });
 
-
   /* ==========================================================
-     5. CALCULADORA DE PESO Y CBM
+     6. CALCULADORA DE PESO Y CBM (CON GUARDADO LOCAL)
      ========================================================== */
   const wcQty    = document.getElementById('wc-qty');
   const wcWeight = document.getElementById('wc-weight');
@@ -1088,44 +1669,67 @@
   const wcAlto   = document.getElementById('wc-alto');
   const wcAncho  = document.getElementById('wc-ancho');
   const wcLargo  = document.getElementById('wc-largo');
+  const wcClear  = document.getElementById('wc-clear');
 
   const resTotal = document.getElementById('wc-res-total');
   const resCbm   = document.getElementById('wc-res-cbm');
   const resVol   = document.getElementById('wc-res-vol');
 
-  function calcWeight(){
-    const qty = parseFloat(wcQty.value) || 0;
-    let weight = parseFloat(wcWeight.value) || 0;
-    const unit = wcUnit.value;
+  // Restaurar valores guardados
+  if (saved.wcQty !== undefined)    wcQty.value    = saved.wcQty;
+  if (saved.wcWeight !== undefined) wcWeight.value = saved.wcWeight;
+  if (saved.wcUnit !== undefined)   wcUnit.value   = saved.wcUnit;
+  if (saved.wcAlto !== undefined)   wcAlto.value   = saved.wcAlto;
+  if (saved.wcAncho !== undefined)  wcAncho.value  = saved.wcAncho;
+  if (saved.wcLargo !== undefined)  wcLargo.value  = saved.wcLargo;
 
-    const alto  = parseFloat(wcAlto.value) || 0;
-    const ancho = parseFloat(wcAncho.value) || 0;
-    const largo = parseFloat(wcLargo.value) || 0;
+  function calcWeight() {
+    const qty    = Math.max(0, parseFloat(wcQty.value) || 0);
+    let weight   = Math.max(0, parseFloat(wcWeight.value) || 0);
+    const unit   = wcUnit.value;
+
+    const alto   = Math.max(0, parseFloat(wcAlto.value) || 0);
+    const ancho  = Math.max(0, parseFloat(wcAncho.value) || 0);
+    const largo  = Math.max(0, parseFloat(wcLargo.value) || 0);
 
     if (unit === 'gr') {
       weight = weight / 1000;
     }
-    
-    const totalPhysicalKg = qty * weight;
-    const unitCbm = (alto * ancho * largo) / 1000000;
-    const totalCbm = unitCbm * qty;
-    const unitVolKg = (alto * ancho * largo) / 6000;
-    const totalVolKg = unitVolKg * qty;
 
-    resTotal.textContent = totalPhysicalKg.toLocaleString('es', { maximumFractionDigits: 3 }) + ' kg';
-    // Añadido el sufijo CBM al resultado
-    resCbm.textContent   = totalCbm.toLocaleString('es', { maximumFractionDigits: 4 }) + ' CBM';
-    resVol.textContent   = totalVolKg.toLocaleString('es', { maximumFractionDigits: 3 }) + ' kg';
+    const totalPhysicalKg = qty * weight;
+    const totalCbm        = ((alto * ancho * largo) / 1000000) * qty;
+    const totalVolKg      = ((alto * ancho * largo) / 6000) * qty;
+
+    resCbm.textContent   = totalCbm.toLocaleString('es-ES', { minimumFractionDigits: 4, maximumFractionDigits: 4 }) + ' CBM';
+    resTotal.textContent = totalPhysicalKg.toLocaleString('es-ES', { maximumFractionDigits: 3 }) + ' kg';
+    resVol.textContent   = totalVolKg.toLocaleString('es-ES', { maximumFractionDigits: 3 }) + ' kg';
+
+    saveState({
+      wcQty: wcQty.value,
+      wcWeight: wcWeight.value,
+      wcUnit: wcUnit.value,
+      wcAlto: wcAlto.value,
+      wcAncho: wcAncho.value,
+      wcLargo: wcLargo.value
+    });
   }
 
-  [wcQty, wcWeight, wcUnit, wcAlto, wcAncho, wcLargo].forEach(function(el){
+  [wcQty, wcWeight, wcUnit, wcAlto, wcAncho, wcLargo].forEach(function(el) {
     el.addEventListener('input', calcWeight);
     el.addEventListener('change', calcWeight);
   });
 
-  calcWeight();
+  wcClear.addEventListener('click', function() {
+    wcQty.value    = '1';
+    wcWeight.value = '';
+    wcAlto.value   = '';
+    wcAncho.value  = '';
+    wcLargo.value  = '';
+    calcWeight();
+  });
 
+  calcWeight();
 })();
 </script>
 </body>
-</html> 
+</html>
