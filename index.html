@@ -462,6 +462,12 @@
     margin-bottom: 8px;
   }
 
+  .field-opt {
+    font-weight: 700;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+  }
+
   .field-sub {
     font-weight: 700;
     color: var(--accent-dark);
@@ -737,6 +743,19 @@
     box-shadow: 0 0 0 4px var(--focus-ring);
   }
 
+  .input-prefix-tag {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 11px;
+    background: var(--surface);
+    border-right: 2px solid var(--border);
+    font-size: var(--fs-base);
+    font-weight: 800;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+
   .input-wrap input {
     width: 100%;
     min-width: 0;
@@ -774,6 +793,36 @@
     outline: none;
     cursor: pointer;
     flex-shrink: 0;
+  }
+
+  /* Subsección de logística dentro de Calculadora de peso y CBM */
+  .logistics-divider {
+    margin: 18px 0 14px;
+    padding-top: 16px;
+    border-top: 1.5px solid var(--border);
+  }
+
+  .logistics-head-title {
+    margin: 0 0 2px;
+    font-size: var(--fs-lg);
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logistics-head-sub {
+    margin: 0 0 14px;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+
+  .logistics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 12px;
+    margin-bottom: 18px;
   }
 
   .dim-label {
@@ -841,6 +890,32 @@
     font-weight: 900;
     color: var(--ink);
     overflow-wrap: anywhere;
+  }
+
+  .wc-logistics-box {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1.5px dashed var(--accent-border);
+  }
+
+  .wc-logistics-total-wrap {
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .wc-logistics-total {
+    display: block;
+    font-size: clamp(28px, 6vw, 34px);
+    font-weight: 900;
+    color: var(--accent-dark);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .wc-logistics-breakdown {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
   }
 
   .clear-btn {
@@ -1107,8 +1182,10 @@
   /* Ajustes finos para teléfonos muy pequeños */
   @media (max-width: 390px) {
     .tool-card { padding: 18px 14px; }
-    .calc-grid-2 { grid-template-columns: 1fr; }
-    .wc-res-subgrid { grid-template-columns: 1fr; }
+    .calc-grid-2,
+    .logistics-grid { grid-template-columns: 1fr; }
+    .wc-res-subgrid,
+    .wc-logistics-breakdown { grid-template-columns: 1fr; }
     .quick-row { grid-template-columns: 1fr; }
   }
 </style>
@@ -1251,7 +1328,7 @@
     <section id="tab-calculadora" class="tool-card" role="tabpanel">
       <div class="section-head">
         <h2><span aria-hidden="true">📦</span> Calculadora de peso y CBM</h2>
-        <p>Calcula el volumen (m³) y el peso total de tus cajas o productos.</p>
+        <p>Calcula el volumen (m³), el peso total y el valor de logística.</p>
       </div>
 
       <div class="calc-grid-2">
@@ -1296,6 +1373,36 @@
         </div>
       </div>
 
+      <!-- CÁLCULO DE LOGÍSTICA SEGÚN CBM -->
+      <div class="logistics-divider">
+        <h3 class="logistics-head-title"><span aria-hidden="true">🚢</span> Valor de logística</h3>
+        <p class="logistics-head-sub">Calculado automáticamente en base al CBM total.</p>
+      </div>
+
+      <div class="logistics-grid">
+        <div>
+          <label class="field-label" for="wc-cbm-rate">Costo por CBM (USD)</label>
+          <div class="input-wrap">
+            <span class="input-prefix-tag" aria-hidden="true">$</span>
+            <input type="number" id="wc-cbm-rate" value="" min="0" step="any" placeholder="0" inputmode="decimal">
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label" for="wc-insurance">
+            Valor de seguro <span class="field-opt">(opcional)</span>
+          </label>
+          <div class="input-wrap">
+            <span class="input-prefix-tag" id="wc-ins-prefix" aria-hidden="true">%</span>
+            <input type="number" id="wc-insurance" value="5" min="0" step="any" placeholder="0" inputmode="decimal">
+            <select id="wc-ins-type" class="unit-select" aria-label="Tipo de valor de seguro">
+              <option value="pct">%</option>
+              <option value="usd">$ USD</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
       <div class="wc-results" aria-live="polite">
         <div class="wc-res-main">
           <span class="wc-res-label">Volumen Total (CBM / m³)</span>
@@ -1311,9 +1418,26 @@
             <span class="wc-res-val" id="wc-res-vol">0 kg</span>
           </div>
         </div>
+
+        <div class="wc-logistics-box">
+          <div class="wc-logistics-total-wrap">
+            <span class="wc-res-label">Total de Logística (USD)</span>
+            <span class="wc-logistics-total" id="wc-res-log-total">$ 0,00</span>
+          </div>
+          <div class="wc-logistics-breakdown">
+            <div class="wc-res-card">
+              <span class="wc-res-label">Flete por CBM</span>
+              <span class="wc-res-val" id="wc-res-freight">$ 0,00</span>
+            </div>
+            <div class="wc-res-card">
+              <span class="wc-res-label">Seguro</span>
+              <span class="wc-res-val" id="wc-res-insurance">$ 0,00</span>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <button type="button" id="wc-clear" class="clear-btn">Limpiar medidas y peso</button>
+      <button type="button" id="wc-clear" class="clear-btn">Limpiar medidas, peso y logística</button>
     </section>
   </div>
 </main>
@@ -1843,35 +1967,62 @@
   });
 
   /* ==========================================================
-     6. CALCULADORA DE PESO Y CBM
+     6. CALCULADORA DE PESO, CBM Y LOGÍSTICA
      ========================================================== */
-  const wcQty    = document.getElementById('wc-qty');
-  const wcWeight = document.getElementById('wc-weight');
-  const wcUnit   = document.getElementById('wc-unit');
-  const wcAlto   = document.getElementById('wc-alto');
-  const wcAncho  = document.getElementById('wc-ancho');
-  const wcLargo  = document.getElementById('wc-largo');
-  const wcClear  = document.getElementById('wc-clear');
+  const wcQty       = document.getElementById('wc-qty');
+  const wcWeight    = document.getElementById('wc-weight');
+  const wcUnit      = document.getElementById('wc-unit');
+  const wcAlto      = document.getElementById('wc-alto');
+  const wcAncho     = document.getElementById('wc-ancho');
+  const wcLargo     = document.getElementById('wc-largo');
+  const wcCbmRate   = document.getElementById('wc-cbm-rate');
+  const wcInsurance = document.getElementById('wc-insurance');
+  const wcInsType   = document.getElementById('wc-ins-type');
+  const wcInsPrefix = document.getElementById('wc-ins-prefix');
+  const wcClear     = document.getElementById('wc-clear');
 
-  const resTotal = document.getElementById('wc-res-total');
-  const resCbm   = document.getElementById('wc-res-cbm');
-  const resVol   = document.getElementById('wc-res-vol');
+  const resTotal        = document.getElementById('wc-res-total');
+  const resCbm          = document.getElementById('wc-res-cbm');
+  const resVol          = document.getElementById('wc-res-vol');
+  const resFreight      = document.getElementById('wc-res-freight');
+  const resInsurance    = document.getElementById('wc-res-insurance');
+  const resLogTotal     = document.getElementById('wc-res-log-total');
 
-  if (saved.wcQty !== undefined)    wcQty.value    = saved.wcQty;
-  if (saved.wcWeight !== undefined) wcWeight.value = saved.wcWeight;
-  if (saved.wcUnit !== undefined)   wcUnit.value   = saved.wcUnit;
-  if (saved.wcAlto !== undefined)   wcAlto.value   = saved.wcAlto;
-  if (saved.wcAncho !== undefined)  wcAncho.value  = saved.wcAncho;
-  if (saved.wcLargo !== undefined)  wcLargo.value  = saved.wcLargo;
+  if (saved.wcQty !== undefined)       wcQty.value       = saved.wcQty;
+  if (saved.wcWeight !== undefined)    wcWeight.value    = saved.wcWeight;
+  if (saved.wcUnit !== undefined)      wcUnit.value      = saved.wcUnit;
+  if (saved.wcAlto !== undefined)      wcAlto.value      = saved.wcAlto;
+  if (saved.wcAncho !== undefined)     wcAncho.value     = saved.wcAncho;
+  if (saved.wcLargo !== undefined)     wcLargo.value     = saved.wcLargo;
+  if (saved.wcCbmRate !== undefined)   wcCbmRate.value   = saved.wcCbmRate;
+  if (saved.wcInsType !== undefined)   wcInsType.value   = saved.wcInsType;
+  if (saved.wcInsurance !== undefined) wcInsurance.value = saved.wcInsurance;
+
+  function fmtUsd(val) {
+    return '$ ' + val.toLocaleString('es-ES', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+  }
+
+  function syncInsurancePrefix() {
+    wcInsPrefix.textContent = wcInsType.value === 'usd' ? '$' : '%';
+  }
 
   function calcWeight() {
-    const qty    = Math.max(0, parseFloat(wcQty.value) || 0);
-    let weight   = Math.max(0, parseFloat(wcWeight.value) || 0);
-    const unit   = wcUnit.value;
+    syncInsurancePrefix();
 
-    const alto   = Math.max(0, parseFloat(wcAlto.value) || 0);
-    const ancho  = Math.max(0, parseFloat(wcAncho.value) || 0);
-    const largo  = Math.max(0, parseFloat(wcLargo.value) || 0);
+    const qty       = Math.max(0, parseFloat(String(wcQty.value).replace(',', '.')) || 0);
+    let weight      = Math.max(0, parseFloat(String(wcWeight.value).replace(',', '.')) || 0);
+    const unit      = wcUnit.value;
+
+    const alto      = Math.max(0, parseFloat(String(wcAlto.value).replace(',', '.')) || 0);
+    const ancho     = Math.max(0, parseFloat(String(wcAncho.value).replace(',', '.')) || 0);
+    const largo     = Math.max(0, parseFloat(String(wcLargo.value).replace(',', '.')) || 0);
+
+    const cbmRate   = Math.max(0, parseFloat(String(wcCbmRate.value).replace(',', '.')) || 0);
+    const insInput  = Math.max(0, parseFloat(String(wcInsurance.value).replace(',', '.')) || 0);
+    const insType   = wcInsType.value;
 
     if (unit === 'gr') {
       weight = weight / 1000;
@@ -1881,9 +2032,19 @@
     const totalCbm        = ((alto * ancho * largo) / 1000000) * qty;
     const totalVolKg      = ((alto * ancho * largo) / 6000) * qty;
 
-    resCbm.textContent   = totalCbm.toLocaleString('es-ES', { minimumFractionDigits: 4, maximumFractionDigits: 4 }) + ' CBM';
-    resTotal.textContent = totalPhysicalKg.toLocaleString('es-ES', { maximumFractionDigits: 3 }) + ' kg';
-    resVol.textContent   = totalVolKg.toLocaleString('es-ES', { maximumFractionDigits: 3 }) + ' kg';
+    const freightCost   = totalCbm * cbmRate;
+    const insuranceCost = (insType === 'usd')
+      ? insInput
+      : (freightCost * (insInput / 100));
+    const totalLogistics = freightCost + insuranceCost;
+
+    resCbm.textContent       = totalCbm.toLocaleString('es-ES', { minimumFractionDigits: 4, maximumFractionDigits: 4 }) + ' CBM';
+    resTotal.textContent     = totalPhysicalKg.toLocaleString('es-ES', { maximumFractionDigits: 3 }) + ' kg';
+    resVol.textContent       = totalVolKg.toLocaleString('es-ES', { maximumFractionDigits: 3 }) + ' kg';
+
+    resFreight.textContent   = fmtUsd(freightCost);
+    resInsurance.textContent = fmtUsd(insuranceCost);
+    resLogTotal.textContent  = fmtUsd(totalLogistics);
 
     saveState({
       wcQty: wcQty.value,
@@ -1891,21 +2052,27 @@
       wcUnit: wcUnit.value,
       wcAlto: wcAlto.value,
       wcAncho: wcAncho.value,
-      wcLargo: wcLargo.value
+      wcLargo: wcLargo.value,
+      wcCbmRate: wcCbmRate.value,
+      wcInsurance: wcInsurance.value,
+      wcInsType: wcInsType.value
     });
   }
 
-  [wcQty, wcWeight, wcUnit, wcAlto, wcAncho, wcLargo].forEach(function(el) {
+  [wcQty, wcWeight, wcUnit, wcAlto, wcAncho, wcLargo, wcCbmRate, wcInsurance, wcInsType].forEach(function(el) {
     el.addEventListener('input', calcWeight);
     el.addEventListener('change', calcWeight);
   });
 
   wcClear.addEventListener('click', function() {
-    wcQty.value    = '1';
-    wcWeight.value = '';
-    wcAlto.value   = '';
-    wcAncho.value  = '';
-    wcLargo.value  = '';
+    wcQty.value       = '1';
+    wcWeight.value    = '';
+    wcAlto.value      = '';
+    wcAncho.value     = '';
+    wcLargo.value     = '';
+    wcCbmRate.value   = '';
+    wcInsurance.value = '5';
+    wcInsType.value   = 'pct';
     calcWeight();
   });
 
