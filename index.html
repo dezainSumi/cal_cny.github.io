@@ -907,7 +907,7 @@
     border: 2.5px solid var(--accent-border);
     border-radius: 18px;
     padding: 18px 16px;
-    margin-top: auto;
+    margin-top: 4px;
   }
 
   .wc-res-main {
@@ -1455,41 +1455,6 @@
         </div>
       </div>
 
-      <!-- CÁLCULO DE LOGÍSTICA SEGÚN CBM (MODO AVANZADO) -->
-      <div id="advancedLogisticsSection">
-        <div class="logistics-divider">
-          <h3 class="logistics-head-title"><span aria-hidden="true">🚢</span> Valor de logística</h3>
-          <p class="logistics-head-sub">Flete según CBM y seguro sobre el resultado en dólares (USD).</p>
-        </div>
-
-        <div class="logistics-grid">
-          <div>
-            <label class="field-label" for="wc-cbm-rate">Costo por CBM (USD)</label>
-            <div class="input-wrap">
-              <span class="input-prefix-tag" aria-hidden="true">$</span>
-              <input type="number" id="wc-cbm-rate" value="" min="0" step="any" placeholder="0" inputmode="decimal">
-            </div>
-          </div>
-
-          <div>
-            <div class="field-label-row">
-              <label class="field-label" for="wc-insurance">
-                Seguro <span class="field-opt">(opcional)</span>
-              </label>
-              <button type="button" id="wc-ins-toggle" class="toggle-onoff-btn is-on" aria-pressed="true">On</button>
-            </div>
-            <div class="input-wrap" id="wc-ins-wrap">
-              <span class="input-prefix-tag" id="wc-ins-prefix" aria-hidden="true">%</span>
-              <input type="number" id="wc-insurance" value="5" min="0" step="any" placeholder="0" inputmode="decimal">
-              <select id="wc-ins-type" class="unit-select" aria-label="Tipo de valor de seguro">
-                <option value="pct">%</option>
-                <option value="usd">$ USD</option>
-              </select>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div class="wc-results" aria-live="polite">
         <div class="wc-res-main no-divider" id="cbmMainBlock">
           <span class="wc-res-label" id="cbmResultLabel">Volumen (CBM / m³) de una caja</span>
@@ -1528,8 +1493,42 @@
       </div>
 
       <button type="button" id="wc-clear" class="clear-btn">Limpiar medidas</button>
+
+      <!-- CÁLCULO DE LOGÍSTICA SEGÚN CBM (MODO AVANZADO) -->
+      <div id="advancedLogisticsSection">
+        <div class="logistics-divider">
+          <h3 class="logistics-head-title"><span aria-hidden="true">🚢</span> Valor de logística</h3>
+          <p class="logistics-head-sub">Flete según CBM y seguro sobre el resultado en dólares (USD).</p>
+        </div>
+
+        <div class="logistics-grid">
+          <div>
+            <label class="field-label" for="wc-cbm-rate">Costo por CBM (USD)</label>
+            <div class="input-wrap">
+              <span class="input-prefix-tag" aria-hidden="true">$</span>
+              <input type="number" id="wc-cbm-rate" value="" min="0" step="any" placeholder="0" inputmode="decimal">
+            </div>
+          </div>
+
+          <div>
+            <div class="field-label-row">
+              <label class="field-label" for="wc-insurance">
+                Seguro <span class="field-opt">(opcional)</span>
+              </label>
+              <button type="button" id="wc-ins-toggle" class="toggle-onoff-btn is-on" aria-pressed="true">On</button>
+            </div>
+            <div class="input-wrap" id="wc-ins-wrap">
+              <span class="input-prefix-tag" id="wc-ins-prefix" aria-hidden="true">%</span>
+              <input type="number" id="wc-insurance" value="5" min="0" step="any" placeholder="0" inputmode="decimal">
+              <select id="wc-ins-type" class="unit-select" aria-label="Tipo de valor de seguro">
+                <option value="pct">%</option>
+                <option value="usd">$ USD</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
-  </div>
 </main>
 
 <!-- ===== MODAL GUÍA DE HORARIOS ===== -->
