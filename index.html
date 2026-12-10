@@ -162,7 +162,7 @@
     transition: max-width 0.25s ease;
   }
 
-  /* ===== BARRA SUPERIOR (TÍTULO + NOCHE + LETRA GRANDE) ===== */
+  /* ===== BARRA SUPERIOR (TÍTULO + MODO + NOCHE + LETRA GRANDE) ===== */
   .top-bar {
     display: flex;
     align-items: center;
@@ -203,6 +203,36 @@
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
+  }
+
+  .mode-switch {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface-elevated);
+    border: 2px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 3px;
+    min-height: 46px;
+  }
+
+  .mode-btn {
+    min-height: 38px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: var(--ink-secondary);
+    font-family: inherit;
+    font-size: var(--fs-xs);
+    font-weight: 800;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .mode-btn.is-active {
+    background: var(--accent-gradient);
+    color: var(--accent-on);
   }
 
   .ctrl-pill {
@@ -462,6 +492,19 @@
     margin-bottom: 8px;
   }
 
+  .field-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .field-label-row .field-label {
+    margin-bottom: 0;
+  }
+
   .field-opt {
     font-weight: 700;
     color: var(--muted);
@@ -471,6 +514,27 @@
   .field-sub {
     font-weight: 700;
     color: var(--accent-dark);
+  }
+
+  .toggle-onoff-btn {
+    min-height: 34px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 2px solid var(--border-strong);
+    background: var(--surface-soft);
+    color: var(--ink-secondary);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+
+  .toggle-onoff-btn.is-on {
+    background: var(--accent-gradient);
+    border-color: transparent;
+    color: var(--accent-on);
   }
 
   /* Entrada de monto con indicador claro de moneda */
@@ -743,6 +807,10 @@
     box-shadow: 0 0 0 4px var(--focus-ring);
   }
 
+  .input-wrap.is-disabled {
+    opacity: 0.55;
+  }
+
   .input-prefix-tag {
     display: flex;
     align-items: center;
@@ -820,7 +888,7 @@
 
   .logistics-grid {
     display: grid;
-    grid-template-columns: 1fr 1.25fr;
+    grid-template-columns: 1fr 1.35fr;
     gap: 12px;
     margin-bottom: 18px;
   }
@@ -847,6 +915,12 @@
     padding-bottom: 16px;
     border-bottom: 1.5px dashed var(--accent-border);
     margin-bottom: 16px;
+  }
+
+  .wc-res-main.no-divider {
+    padding-bottom: 0;
+    border-bottom: none;
+    margin-bottom: 0;
   }
 
   .wc-res-label {
@@ -935,6 +1009,10 @@
 
   .clear-btn:active {
     transform: scale(0.98);
+  }
+
+  .is-hidden {
+    display: none !important;
   }
 
   /* ===== MODAL DE HORARIOS (ACCESIBLE) ===== */
@@ -1193,13 +1271,17 @@
 <body>
 
 <main class="app-shell">
-  <!-- BARRA SUPERIOR CON CONTROLES DE MODO NOCTURNO Y TAMAÑO DE TEXTO -->
+  <!-- BARRA SUPERIOR CON SELECTOR DE MODO + MODO NOCTURNO + TAMAÑO DE TEXTO -->
   <header class="top-bar">
     <div class="app-brand">
       <span class="brand-badge" aria-hidden="true">🇨🇳</span>
       <span>Guía China</span>
     </div>
     <div class="top-controls">
+      <div class="mode-switch" role="group" aria-label="Modo de calculadora">
+        <button type="button" id="modeSimpleBtn" class="mode-btn is-active" aria-pressed="true">Simple</button>
+        <button type="button" id="modeAdvancedBtn" class="mode-btn" aria-pressed="false">Avanzado</button>
+      </div>
       <button type="button" id="themeBtn" class="ctrl-pill" aria-pressed="false">
         <span id="themeIcon" aria-hidden="true">🌙</span>
         <span id="themeLabel">Modo noche</span>
@@ -1240,7 +1322,7 @@
     </button>
     <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="tab-calculadora">
       <span aria-hidden="true">📦</span>
-      <span>CBM y Peso</span>
+      <span id="tabCalcLabel">CBM</span>
     </button>
   </nav>
 
@@ -1252,7 +1334,7 @@
     <section id="tab-conversor" class="tool-card active" role="tabpanel">
       <div class="section-head">
         <h1><span aria-hidden="true">💱</span> Conversor de monedas</h1>
-        <p>Escribe el monto y elige la moneda de origen y destino.</p>
+        <p id="convSubtitle">Convierte rápido entre Yuan chino (CNY) y Dólar (USD).</p>
       </div>
 
       <!-- MONTO -->
@@ -1277,9 +1359,9 @@
       </div>
 
       <!-- MONEDA DE ORIGEN (DE) -->
-      <div class="field-block">
+      <div class="field-block" id="fromBlock">
         <label class="field-label" for="from">2. Moneda que tienes (De)</label>
-        <div class="quick-row">
+        <div class="quick-row" id="fromQuickRow">
           <button type="button" class="quick-btn" data-target="from" data-code="CNY">🇨🇳 Yuan (CNY)</button>
           <button type="button" class="quick-btn" data-target="from" data-code="USD">🇺🇸 Dólar (USD)</button>
         </div>
@@ -1299,9 +1381,9 @@
       </div>
 
       <!-- MONEDA DE DESTINO (A) -->
-      <div class="field-block">
+      <div class="field-block" id="toBlock">
         <label class="field-label" for="to">3. Moneda a la que conviertes (A)</label>
-        <div class="quick-row">
+        <div class="quick-row" id="toQuickRow">
           <button type="button" class="quick-btn" data-target="to" data-code="USD">🇺🇸 Dólar (USD)</button>
           <button type="button" class="quick-btn" data-target="to" data-code="CNY">🇨🇳 Yuan (CNY)</button>
         </div>
@@ -1327,11 +1409,11 @@
          ===================================================== -->
     <section id="tab-calculadora" class="tool-card" role="tabpanel">
       <div class="section-head">
-        <h2><span aria-hidden="true">📦</span> Calculadora de peso y CBM</h2>
-        <p>Calcula el volumen (m³), el peso total y el valor de logística.</p>
+        <h2 id="calcTitle"><span aria-hidden="true">📦</span> Calculadora de CBM</h2>
+        <p id="calcSubtitle">Coloca alto, ancho y largo de una caja para obtener el volumen en m³.</p>
       </div>
 
-      <div class="calc-grid-2">
+      <div class="calc-grid-2" id="qtyWeightRow">
         <div>
           <label class="field-label" for="wc-qty">Cantidad de cajas</label>
           <div class="input-wrap">
@@ -1351,7 +1433,7 @@
         </div>
       </div>
 
-      <div class="field-label">Medidas de una caja (en centímetros)</div>
+      <div class="field-label" id="dimsLabel">Medidas de una caja (en centímetros)</div>
       <div class="calc-grid-3">
         <div>
           <label class="dim-label" for="wc-alto">Alto (cm)</label>
@@ -1373,71 +1455,79 @@
         </div>
       </div>
 
-      <!-- CÁLCULO DE LOGÍSTICA SEGÚN CBM -->
-      <div class="logistics-divider">
-        <h3 class="logistics-head-title"><span aria-hidden="true">🚢</span> Valor de logística</h3>
-        <p class="logistics-head-sub">Calculado automáticamente en base al CBM total.</p>
-      </div>
-
-      <div class="logistics-grid">
-        <div>
-          <label class="field-label" for="wc-cbm-rate">Costo por CBM (USD)</label>
-          <div class="input-wrap">
-            <span class="input-prefix-tag" aria-hidden="true">$</span>
-            <input type="number" id="wc-cbm-rate" value="" min="0" step="any" placeholder="0" inputmode="decimal">
-          </div>
+      <!-- CÁLCULO DE LOGÍSTICA SEGÚN CBM (MODO AVANZADO) -->
+      <div id="advancedLogisticsSection">
+        <div class="logistics-divider">
+          <h3 class="logistics-head-title"><span aria-hidden="true">🚢</span> Valor de logística</h3>
+          <p class="logistics-head-sub">Flete según CBM y seguro sobre el resultado en dólares (USD).</p>
         </div>
 
-        <div>
-          <label class="field-label" for="wc-insurance">
-            Valor de seguro <span class="field-opt">(opcional)</span>
-          </label>
-          <div class="input-wrap">
-            <span class="input-prefix-tag" id="wc-ins-prefix" aria-hidden="true">%</span>
-            <input type="number" id="wc-insurance" value="5" min="0" step="any" placeholder="0" inputmode="decimal">
-            <select id="wc-ins-type" class="unit-select" aria-label="Tipo de valor de seguro">
-              <option value="pct">%</option>
-              <option value="usd">$ USD</option>
-            </select>
+        <div class="logistics-grid">
+          <div>
+            <label class="field-label" for="wc-cbm-rate">Costo por CBM (USD)</label>
+            <div class="input-wrap">
+              <span class="input-prefix-tag" aria-hidden="true">$</span>
+              <input type="number" id="wc-cbm-rate" value="" min="0" step="any" placeholder="0" inputmode="decimal">
+            </div>
+          </div>
+
+          <div>
+            <div class="field-label-row">
+              <label class="field-label" for="wc-insurance">
+                Seguro <span class="field-opt">(opcional)</span>
+              </label>
+              <button type="button" id="wc-ins-toggle" class="toggle-onoff-btn is-on" aria-pressed="true">On</button>
+            </div>
+            <div class="input-wrap" id="wc-ins-wrap">
+              <span class="input-prefix-tag" id="wc-ins-prefix" aria-hidden="true">%</span>
+              <input type="number" id="wc-insurance" value="5" min="0" step="any" placeholder="0" inputmode="decimal">
+              <select id="wc-ins-type" class="unit-select" aria-label="Tipo de valor de seguro">
+                <option value="pct">%</option>
+                <option value="usd">$ USD</option>
+              </select>
+            </div>
           </div>
         </div>
       </div>
 
       <div class="wc-results" aria-live="polite">
-        <div class="wc-res-main">
-          <span class="wc-res-label">Volumen Total (CBM / m³)</span>
+        <div class="wc-res-main no-divider" id="cbmMainBlock">
+          <span class="wc-res-label" id="cbmResultLabel">Volumen (CBM / m³) de una caja</span>
           <span class="wc-res-big" id="wc-res-cbm">0,0000 CBM</span>
         </div>
-        <div class="wc-res-subgrid">
-          <div class="wc-res-card">
-            <span class="wc-res-label">Peso Físico Total</span>
-            <span class="wc-res-val" id="wc-res-total">0 kg</span>
-          </div>
-          <div class="wc-res-card">
-            <span class="wc-res-label">Peso Volumétrico</span>
-            <span class="wc-res-val" id="wc-res-vol">0 kg</span>
-          </div>
-        </div>
 
-        <div class="wc-logistics-box">
-          <div class="wc-logistics-total-wrap">
-            <span class="wc-res-label">Total de Logística (USD)</span>
-            <span class="wc-logistics-total" id="wc-res-log-total">$ 0,00</span>
-          </div>
-          <div class="wc-logistics-breakdown">
+        <div id="advancedResultsSection">
+          <div class="wc-res-subgrid">
             <div class="wc-res-card">
-              <span class="wc-res-label">Flete por CBM</span>
-              <span class="wc-res-val" id="wc-res-freight">$ 0,00</span>
+              <span class="wc-res-label">Peso Físico Total</span>
+              <span class="wc-res-val" id="wc-res-total">0 kg</span>
             </div>
             <div class="wc-res-card">
-              <span class="wc-res-label">Seguro</span>
-              <span class="wc-res-val" id="wc-res-insurance">$ 0,00</span>
+              <span class="wc-res-label">Peso Volumétrico</span>
+              <span class="wc-res-val" id="wc-res-vol">0 kg</span>
+            </div>
+          </div>
+
+          <div class="wc-logistics-box">
+            <div class="wc-logistics-total-wrap">
+              <span class="wc-res-label">Total de Logística (USD)</span>
+              <span class="wc-logistics-total" id="wc-res-log-total">$ 0,00</span>
+            </div>
+            <div class="wc-logistics-breakdown">
+              <div class="wc-res-card">
+                <span class="wc-res-label">Flete por CBM</span>
+                <span class="wc-res-val" id="wc-res-freight">$ 0,00</span>
+              </div>
+              <div class="wc-res-card">
+                <span class="wc-res-label" id="wc-ins-res-label">Seguro (5% USD conv.)</span>
+                <span class="wc-res-val" id="wc-res-insurance">$ 0,00</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <button type="button" id="wc-clear" class="clear-btn">Limpiar medidas, peso y logística</button>
+      <button type="button" id="wc-clear" class="clear-btn">Limpiar medidas</button>
     </section>
   </div>
 </main>
@@ -1511,8 +1601,8 @@
   /* ==========================================================
      0. PERSISTENCIA LOCAL (localStorage)
      ========================================================== */
-  const STORAGE_KEY = 'guia_china_state_v3';
-  const RATES_KEY   = 'guia_china_rates_v3';
+  const STORAGE_KEY = 'guia_china_state_v4';
+  const RATES_KEY   = 'guia_china_rates_v4';
 
   function loadState() {
     try {
@@ -1551,7 +1641,6 @@
     }
   }
 
-  // Si no hay preferencia guardada, respeta el modo oscuro del sistema si está activo
   const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   const initialDark = (saved.darkMode !== undefined) ? Boolean(saved.darkMode) : systemPrefersDark;
   applyTheme(initialDark);
@@ -1698,7 +1787,7 @@
   });
 
   /* ==========================================================
-     5. CONVERSOR DE DIVISAS
+     5. CONVERSOR DE DIVISAS + MODO SIMPLE / AVANZADO
      ========================================================== */
   const CURRENCIES = {
     CNY: { name: 'Yuan chino',           code: 'CNY / RMB', short: 'RMB', flag: '🇨🇳', sym: '¥'   },
@@ -1742,6 +1831,25 @@
     HKD: 7.78, SGD: 1.34, KRW: 1390, INR: 84.5, TRY: 34.5, RUB: 98.0, AED: 3.67
   };
 
+  const modeSimpleBtn   = document.getElementById('modeSimpleBtn');
+  const modeAdvancedBtn = document.getElementById('modeAdvancedBtn');
+
+  const convSubtitle    = document.getElementById('convSubtitle');
+  const fromBlock       = document.getElementById('fromBlock');
+  const toBlock         = document.getElementById('toBlock');
+  const fromQuickRow    = document.getElementById('fromQuickRow');
+  const toQuickRow      = document.getElementById('toQuickRow');
+
+  const tabCalcLabel          = document.getElementById('tabCalcLabel');
+  const calcTitle             = document.getElementById('calcTitle');
+  const calcSubtitle          = document.getElementById('calcSubtitle');
+  const qtyWeightRow          = document.getElementById('qtyWeightRow');
+  const dimsLabel             = document.getElementById('dimsLabel');
+  const advancedLogisticsSec  = document.getElementById('advancedLogisticsSection');
+  const advancedResultsSec    = document.getElementById('advancedResultsSection');
+  const cbmMainBlock          = document.getElementById('cbmMainBlock');
+  const cbmResultLabel        = document.getElementById('cbmResultLabel');
+
   const amountEl            = document.getElementById('amount');
   const amountPrefixEl      = document.getElementById('amountPrefix');
   const amountCurrencyName  = document.getElementById('amountCurrencyName');
@@ -1755,8 +1863,10 @@
   const updatedEl           = document.getElementById('updated');
   const refreshRateBtn      = document.getElementById('refreshRateBtn');
 
+  let calcMode = (saved.calcMode === 'advanced') ? 'advanced' : 'simple';
   let rates = null;
   let lastFetchTime = 0;
+  let lastConvertedUsdValue = 0;
 
   function loadCachedRates() {
     try {
@@ -1808,16 +1918,24 @@
   }
 
   function fillSelect(sel, selected) {
+    const isSimple = (calcMode === 'simple');
+    const allowedCodes = isSimple ? ['CNY', 'USD'] : Object.keys(CURRENCIES);
+
     sel.innerHTML = '';
-    Object.keys(CURRENCIES).forEach(function(code) {
-      if (!rates[code]) return;
+    allowedCodes.forEach(function(code) {
+      if (!CURRENCIES[code] || !rates[code]) return;
       const c = CURRENCIES[code];
       const opt = document.createElement('option');
       opt.value = code;
       opt.textContent = c.flag + ' ' + c.name + ' (' + c.code + ')';
       sel.appendChild(opt);
     });
-    if (rates[selected]) sel.value = selected;
+
+    if (rates[selected] && allowedCodes.indexOf(selected) !== -1) {
+      sel.value = selected;
+    } else {
+      sel.value = allowedCodes[0];
+    }
   }
 
   function syncQuickButtons() {
@@ -1844,6 +1962,15 @@
     const rateInfo  = getRoundedRate(rates[to] / rates[from]);
     const converted = amount * rateInfo.value;
 
+    // Equivalente en dólares (USD) del resultado convertido para el seguro
+    if (to === 'USD') {
+      lastConvertedUsdValue = converted;
+    } else if (rates.USD && rates[to]) {
+      lastConvertedUsdValue = (converted / rates[to]) * rates.USD;
+    } else {
+      lastConvertedUsdValue = 0;
+    }
+
     resultFromSummaryEl.textContent =
       fmtNumber(amount) + ' ' + fromInfo.name + ' (' + fromInfo.short + ') equivalen a:';
 
@@ -1863,15 +1990,93 @@
       from: from,
       to: to
     });
+
+    if (typeof calcWeight === 'function') {
+      calcWeight();
+    }
   }
+
+  function applyCalcMode(mode) {
+    calcMode = (mode === 'advanced') ? 'advanced' : 'simple';
+    const isSimple = (calcMode === 'simple');
+
+    modeSimpleBtn.classList.toggle('is-active', isSimple);
+    modeSimpleBtn.setAttribute('aria-pressed', isSimple ? 'true' : 'false');
+    modeAdvancedBtn.classList.toggle('is-active', !isSimple);
+    modeAdvancedBtn.setAttribute('aria-pressed', !isSimple ? 'true' : 'false');
+
+    // Conversor en modo simple: solo CNY <-> USD con interfaz más sencilla
+    convSubtitle.textContent = isSimple
+      ? 'Convierte rápido entre Yuan (CNY) y Dólar (USD).'
+      : 'Escribe el monto y elige la moneda de origen y destino.';
+
+    fromQuickRow.classList.toggle('is-hidden', isSimple);
+    toQuickRow.classList.toggle('is-hidden', isSimple);
+
+    if (isSimple) {
+      if (fromEl.value !== 'CNY' && fromEl.value !== 'USD') fromEl.value = 'CNY';
+      if (toEl.value !== 'CNY' && toEl.value !== 'USD') toEl.value = 'USD';
+      if (fromEl.value === toEl.value) {
+        toEl.value = (fromEl.value === 'CNY') ? 'USD' : 'CNY';
+      }
+    }
+
+    if (rates) {
+      const prevFrom = fromEl.value;
+      const prevTo   = toEl.value;
+      fillSelect(fromEl, prevFrom);
+      fillSelect(toEl, prevTo);
+      if (isSimple && fromEl.value === toEl.value) {
+        toEl.value = (fromEl.value === 'CNY') ? 'USD' : 'CNY';
+      }
+      updateCurrencyConversion();
+    }
+
+    // Calculadora CBM / Peso en modo simple vs avanzado
+    tabCalcLabel.textContent = isSimple ? 'CBM' : 'CBM y Peso';
+    calcTitle.innerHTML = isSimple
+      ? '<span aria-hidden="true">📦</span> Calculadora de CBM'
+      : '<span aria-hidden="true">📦</span> Calculadora de peso y CBM';
+    calcSubtitle.textContent = isSimple
+      ? 'Coloca alto, ancho y largo de una caja para obtener el Volumen (CBM / m³).'
+      : 'Calcula el volumen (m³), el peso total y el valor de logística.';
+
+    qtyWeightRow.classList.toggle('is-hidden', isSimple);
+    dimsLabel.classList.toggle('is-hidden', isSimple);
+    advancedLogisticsSec.classList.toggle('is-hidden', isSimple);
+    advancedResultsSec.classList.toggle('is-hidden', isSimple);
+    cbmMainBlock.classList.toggle('no-divider', isSimple);
+    cbmResultLabel.textContent = isSimple
+      ? 'Volumen (CBM / m³) de una caja'
+      : 'Volumen Total (CBM / m³)';
+    wcClear.textContent = isSimple
+      ? 'Limpiar medidas'
+      : 'Limpiar medidas, peso y logística';
+
+    saveState({ calcMode: calcMode });
+    if (typeof calcWeight === 'function') calcWeight();
+  }
+
+  modeSimpleBtn.addEventListener('click', function() { applyCalcMode('simple'); });
+  modeAdvancedBtn.addEventListener('click', function() { applyCalcMode('advanced'); });
 
   let inputTimer;
   amountEl.addEventListener('input', function() {
     clearTimeout(inputTimer);
     inputTimer = setTimeout(updateCurrencyConversion, 120);
   });
-  fromEl.addEventListener('change', updateCurrencyConversion);
-  toEl.addEventListener('change', updateCurrencyConversion);
+  fromEl.addEventListener('change', function() {
+    if (calcMode === 'simple' && fromEl.value === toEl.value) {
+      toEl.value = (fromEl.value === 'CNY') ? 'USD' : 'CNY';
+    }
+    updateCurrencyConversion();
+  });
+  toEl.addEventListener('change', function() {
+    if (calcMode === 'simple' && fromEl.value === toEl.value) {
+      fromEl.value = (toEl.value === 'CNY') ? 'USD' : 'CNY';
+    }
+    updateCurrencyConversion();
+  });
 
   swapEl.addEventListener('click', function() {
     const tmp = fromEl.value;
@@ -1978,6 +2183,8 @@
   const wcCbmRate   = document.getElementById('wc-cbm-rate');
   const wcInsurance = document.getElementById('wc-insurance');
   const wcInsType   = document.getElementById('wc-ins-type');
+  const wcInsToggle = document.getElementById('wc-ins-toggle');
+  const wcInsWrap   = document.getElementById('wc-ins-wrap');
   const wcInsPrefix = document.getElementById('wc-ins-prefix');
   const wcClear     = document.getElementById('wc-clear');
 
@@ -1986,7 +2193,10 @@
   const resVol          = document.getElementById('wc-res-vol');
   const resFreight      = document.getElementById('wc-res-freight');
   const resInsurance    = document.getElementById('wc-res-insurance');
+  const resInsLabel     = document.getElementById('wc-ins-res-label');
   const resLogTotal     = document.getElementById('wc-res-log-total');
+
+  let insuranceEnabled = (saved.wcInsEnabled !== undefined) ? Boolean(saved.wcInsEnabled) : true;
 
   if (saved.wcQty !== undefined)       wcQty.value       = saved.wcQty;
   if (saved.wcWeight !== undefined)    wcWeight.value    = saved.wcWeight;
@@ -2005,14 +2215,27 @@
     });
   }
 
-  function syncInsurancePrefix() {
+  function syncInsuranceUI() {
     wcInsPrefix.textContent = wcInsType.value === 'usd' ? '$' : '%';
+    wcInsToggle.textContent = insuranceEnabled ? 'On' : 'Off';
+    wcInsToggle.classList.toggle('is-on', insuranceEnabled);
+    wcInsToggle.setAttribute('aria-pressed', insuranceEnabled ? 'true' : 'false');
+    wcInsurance.disabled = !insuranceEnabled;
+    wcInsType.disabled = !insuranceEnabled;
+    wcInsWrap.classList.toggle('is-disabled', !insuranceEnabled);
   }
 
-  function calcWeight() {
-    syncInsurancePrefix();
+  wcInsToggle.addEventListener('click', function() {
+    insuranceEnabled = !insuranceEnabled;
+    saveState({ wcInsEnabled: insuranceEnabled });
+    calcWeight();
+  });
 
-    const qty       = Math.max(0, parseFloat(String(wcQty.value).replace(',', '.')) || 0);
+  function calcWeight() {
+    syncInsuranceUI();
+
+    const isSimple  = (calcMode === 'simple');
+    const qty       = isSimple ? 1 : Math.max(0, parseFloat(String(wcQty.value).replace(',', '.')) || 0);
     let weight      = Math.max(0, parseFloat(String(wcWeight.value).replace(',', '.')) || 0);
     const unit      = wcUnit.value;
 
@@ -2033,9 +2256,11 @@
     const totalVolKg      = ((alto * ancho * largo) / 6000) * qty;
 
     const freightCost   = totalCbm * cbmRate;
-    const insuranceCost = (insType === 'usd')
-      ? insInput
-      : (freightCost * (insInput / 100));
+    const insuranceCost = !insuranceEnabled
+      ? 0
+      : (insType === 'usd')
+        ? insInput
+        : (lastConvertedUsdValue * (insInput / 100));
     const totalLogistics = freightCost + insuranceCost;
 
     resCbm.textContent       = totalCbm.toLocaleString('es-ES', { minimumFractionDigits: 4, maximumFractionDigits: 4 }) + ' CBM';
@@ -2044,6 +2269,11 @@
 
     resFreight.textContent   = fmtUsd(freightCost);
     resInsurance.textContent = fmtUsd(insuranceCost);
+    resInsLabel.textContent  = !insuranceEnabled
+      ? 'Seguro (Off)'
+      : (insType === 'usd')
+        ? 'Seguro (Fijo USD)'
+        : 'Seguro (' + fmtNumber(insInput) + '% conv. USD)';
     resLogTotal.textContent  = fmtUsd(totalLogistics);
 
     saveState({
@@ -2055,7 +2285,8 @@
       wcLargo: wcLargo.value,
       wcCbmRate: wcCbmRate.value,
       wcInsurance: wcInsurance.value,
-      wcInsType: wcInsType.value
+      wcInsType: wcInsType.value,
+      wcInsEnabled: insuranceEnabled
     });
   }
 
@@ -2073,10 +2304,11 @@
     wcCbmRate.value   = '';
     wcInsurance.value = '5';
     wcInsType.value   = 'pct';
+    insuranceEnabled  = true;
     calcWeight();
   });
 
-  calcWeight();
+  applyCalcMode(calcMode);
 })();
 </script>
 </body>
