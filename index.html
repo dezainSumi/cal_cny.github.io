@@ -1,3 +1,8 @@
+
+
+
+Icono de HTML
+index-v4
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -1067,6 +1072,34 @@
     overflow-wrap: anywhere;
   }
 
+  .wc-order-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .wc-order-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1.5px solid var(--accent-border);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-secondary);
+    line-height: 1.25;
+  }
+
+  .wc-order-tag strong {
+    color: var(--ink);
+    font-weight: 800;
+  }
+
   .wc-logistics-breakdown {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1558,7 +1591,7 @@
       <!-- CÁLCULO DE LOGÍSTICA SEGÚN CBM (SOLO MODO AVANZADO) -->
       <div class="logistics-section" id="advancedLogisticsSection">
         <h3 class="logistics-head-title"><span aria-hidden="true">🚢</span> Valor de logística</h3>
-        <p class="logistics-head-sub">Flete en base al CBM calculado y seguro sobre el resultado en dólares (USD).</p>
+        <p class="logistics-head-sub">Flete en base al CBM calculado y seguro sobre el valor total de pedido (USD).</p>
 
         <div class="logistics-grid">
           <div class="logistics-col">
@@ -1596,6 +1629,10 @@
           <div class="wc-logistics-total-wrap">
             <span class="wc-res-label">Total de Logística (USD)</span>
             <span class="wc-logistics-total" id="wc-res-log-total">$ 0,00</span>
+            <div class="wc-order-tags">
+              <span class="wc-order-tag">Valor unitario: <strong id="wc-res-unit-usd">$ 0,00</strong></span>
+              <span class="wc-order-tag">Valor total pedido: <strong id="wc-res-order-usd">$ 0,00</strong></span>
+            </div>
           </div>
           <div class="wc-logistics-breakdown">
             <div class="wc-res-card">
@@ -2277,6 +2314,8 @@
   const resInsurance = document.getElementById('wc-res-insurance');
   const resInsLabel  = document.getElementById('wc-ins-res-label');
   const resLogTotal  = document.getElementById('wc-res-log-total');
+  const resUnitUsd   = document.getElementById('wc-res-unit-usd');
+  const resOrderUsd  = document.getElementById('wc-res-order-usd');
 
   let insuranceEnabled = (saved.wcInsEnabled !== undefined) ? Boolean(saved.wcInsEnabled) : false;
 
@@ -2347,25 +2386,30 @@
     const totalCbm        = ((alto * ancho * largo) / 1000000) * qty;
     const totalVolKg      = ((alto * ancho * largo) / 6000) * qty;
 
+    const unitProductUsd = lastConvertedUsdValue;
+    const totalOrderUsd  = unitProductUsd * qty;
+
     const freightCost = totalCbm * cbmRate;
     const insuranceCost = !insuranceEnabled
       ? 0
       : (insType === 'usd')
         ? insInput
-        : (lastConvertedUsdValue * (insInput / 100));
+        : (totalOrderUsd * (insInput / 100));
     const totalLogistics = freightCost + insuranceCost;
 
     resCbm.textContent       = totalCbm.toLocaleString('es-ES', { minimumFractionDigits: 4, maximumFractionDigits: 4 }) + ' CBM';
     resTotal.textContent     = totalPhysicalKg.toLocaleString('es-ES', { maximumFractionDigits: 3 }) + ' kg';
     resVol.textContent       = totalVolKg.toLocaleString('es-ES', { maximumFractionDigits: 3 }) + ' kg';
 
+    resUnitUsd.textContent   = fmtUsd(unitProductUsd);
+    resOrderUsd.textContent  = fmtUsd(totalOrderUsd);
     resFreight.textContent   = fmtUsd(freightCost);
     resInsurance.textContent = fmtUsd(insuranceCost);
     resInsLabel.textContent  = !insuranceEnabled
       ? 'Seguro (Off)'
       : (insType === 'usd')
         ? 'Seguro (Fijo USD)'
-        : 'Seguro (' + fmtNumber(insInput) + '% conv. USD)';
+        : 'Seguro (' + fmtNumber(insInput) + '% total pedido)';
     resLogTotal.textContent  = fmtUsd(totalLogistics);
 
     saveState({
@@ -2419,3 +2463,4 @@
 </script>
 </body>
 </html>
+Structuring logistics cost display elements
