@@ -2237,16 +2237,6 @@
       });
   }
 
-  const initialCache = loadCachedRates();
-  if (initialCache) {
-    rates = initialCache.rates;
-    initCurrencySelectors('CNY', 'USD');
-    updatedEl.textContent = 'Tasa guardada: ' + formatDateBadge(initialCache.updatedAt);
-    cargarTasas(false);
-  } else {
-    cargarTasas(true);
-  }
-
   refreshRateBtn.addEventListener('click', function() {
     cargarTasas(false);
   });
@@ -2410,7 +2400,21 @@
     calcWeight();
   });
 
+  /* ==========================================================
+     7. ARRANQUE INICIAL (DESPUÉS DE DECLARAR TODOS LOS ELEMENTOS)
+     ========================================================== */
+  const initialCache = loadCachedRates();
+  if (initialCache) {
+    rates = initialCache.rates;
+    initCurrencySelectors('CNY', 'USD');
+    updatedEl.textContent = 'Tasa guardada: ' + formatDateBadge(initialCache.updatedAt);
+    cargarTasas(false);
+  } else {
+    cargarTasas(true);
+  }
+
   applyCalcMode(calcMode);
+  calcWeight();
 })();
 </script>
 </body>
